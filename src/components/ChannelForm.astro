@@ -1,0 +1,56 @@
+---
+import { CHANNELS, CATEGORIES } from '../lib/tax-rules.js';
+
+interface Props {
+  defaults?: Record<string, number>;
+}
+const { defaults = {} } = Astro.props;
+const fmt = (n: number) => (n ? n.toLocaleString('vi-VN') : '');
+---
+<form class="card tool-form" data-channel-form novalidate>
+  <div>
+    <h2 style="font-size:20px;margin-bottom:4px">1. Doanh thu năm 2026 theo từng kênh</h2>
+    <p class="muted" style="margin:0">Nhập doanh thu trước phí sàn (số tiền người mua trả), không phải số tiền về ví. Kênh không bán thì để trống.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    {CHANNELS.map((c) => (
+      <div class="field-row">
+        <label for={`kenh-${c.id}`}>
+          <span class="name">{c.nhan}</span>
+          <span class={`note ${c.khauTru ? 'note-auto' : 'note-self'}`}>{c.khauTru ? 'Sàn khấu trừ thay' : 'Bạn tự kê khai'}</span>
+        </label>
+        <div class="money">
+          <input id={`kenh-${c.id}`} name={c.id} type="text" inputmode="numeric" autocomplete="off" placeholder="0" value={fmt(defaults[c.id] ?? 0)} />
+          <span aria-hidden="true">đ</span>
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="divider"></div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h2 style="font-size:20px;margin:0">2. Bạn bán gì?</h2>
+    <label for="nganh" class="muted">Mỗi nhóm ngành có tỷ lệ khấu trừ khác nhau.</label>
+    <select id="nganh" name="nganh">
+      {Object.entries(CATEGORIES).map(([id, c]) => <option value={id}>{c.nhan}</option>)}
+    </select>
+  </div>
+  <div class="divider"></div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <h2 style="font-size:20px;margin:0">3. Cho kết quả chính xác hơn <span class="muted" style="font-size:15px;font-weight:500">(không bắt buộc)</span></h2>
+    <div class="field-row">
+      <label for="datru">
+        <span class="name">Số thuế sàn đã trừ thực tế</span>
+        <span class="note note-self">Theo chứng từ</span>
+      </label>
+      <div class="money">
+        <input id="datru" name="datru" type="text" inputmode="numeric" autocomplete="off" placeholder="Để trống: tự ước tính" />
+        <span aria-hidden="true">đ</span>
+      </div>
+    </div>
+    <p class="muted" style="margin:0;font-size:14px">Cộng số thuế GTGT và TNCN trên chứng từ khấu trừ của tất cả các sàn, tải trong Kênh Người bán. <a href="/huong-dan/chung-tu-khau-tru-thue-san">Xem cách tải</a>.</p>
+    <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer">
+      <input type="checkbox" name="giam" style="width:20px;height:20px;margin-top:2px;flex:none" />
+      <span>Áp dụng giảm 20% thuế GTGT theo Nghị định 174/2025 (đến hết 31/12/2026). Chỉ ảnh hưởng khi doanh thu trên 1 tỷ. <span class="muted">Hầu hết hàng hóa được giảm, trừ sản phẩm kim loại và hàng chịu thuế tiêu thụ đặc biệt như rượu, bia, thuốc lá.</span></span>
+    </label>
+  </div>
+</form>

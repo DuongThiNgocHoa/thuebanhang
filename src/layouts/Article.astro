@@ -1,0 +1,38 @@
+---
+import Base from './Base.astro';
+
+const { frontmatter } = Astro.props;
+const { title, description, updated, tool, sources = [] } = frontmatter;
+const [y, m, d] = String(updated).split('-');
+const tools = {
+  hoan: { href: '/cong-cu/hoan-thue-san', nhan: 'Sàn đã trừ thuế, có được hoàn không?' },
+  nhieu: { href: '/cong-cu/thue-ban-nhieu-san', nhan: 'Tính thuế bán nhiều sàn' },
+  nguong: { href: '/cong-cu/theo-doi-nguong-1-ty', nhan: 'Khi nào tôi vượt 1 tỷ?' },
+  freelancer: { href: '/cong-cu/freelancer-dang-ky-kinh-doanh', nhan: 'Có nên đăng ký kinh doanh?' },
+  youtube: { href: '/cong-cu/thu-nhap-youtube', nhan: 'Tính thu nhập YouTube thực nhận' },
+  remote: { href: '/cong-cu/thue-luong-remote', nhan: 'Tính thuế lương remote' },
+};
+const cta = tools[tool] ?? tools.hoan;
+---
+<Base title={`${title} | thuebanhang.vn`} description={description} active="huong-dan">
+  <article class="wrap" style="padding-bottom:24px">
+    <div class="breadcrumb"><a href="/">Trang chủ</a> / <a href="/huong-dan">Hướng dẫn</a></div>
+    <div class="prose">
+      <h1>{title}</h1>
+      <p class="muted">Cập nhật {d}/{m}/{y} · Chỉ mang tính tham khảo, không thay thế tư vấn thuế</p>
+      <div class="card" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:20px 0">
+        <span style="font-weight:600">Tính nhanh bằng số của bạn</span>
+        <a class="btn btn-primary" href={cta.href}>{cta.nhan}</a>
+      </div>
+      <slot />
+      {sources.length > 0 && (
+        <section style="margin-top:32px">
+          <h2 style="font-size:20px">Nguồn tham khảo</h2>
+          <ul>
+            {sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.ten}</a></li>)}
+          </ul>
+        </section>
+      )}
+    </div>
+  </article>
+</Base>

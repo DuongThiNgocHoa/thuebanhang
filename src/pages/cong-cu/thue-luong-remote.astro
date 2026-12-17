@@ -1,0 +1,116 @@
+---
+import Base from '../../layouts/Base.astro';
+import { QUARTER_DEADLINES_2026, nextWorkingDay, fmtDateVi } from '../../lib/checklist.js';
+const deadlines = QUARTER_DEADLINES_2026.filter((q) => q.quy >= 3).map((q) => ({ ...q, han: nextWorkingDay(q.han) }));
+const sources = [
+  { ten: 'Hướng dẫn khai thuế TNCN từ tiền lương, tiền công theo Thông tư 89/2026 – Sức khỏe & Đời sống', url: 'https://suckhoedoisong.vn/huong-dan-khai-thue-thu-nhap-ca-nhan-tu-tien-luong-tien-cong-169260824152231539.htm' },
+  { ten: 'Thông tư 89/2026/TT-BTC: khai thuế TNCN theo quý đối với tiền lương, tiền công – LuatVietnam', url: 'https://luatvietnam.vn/tin-van-ban-moi/thong-tu-89-2026-tt-btc-chinh-thuc-khai-thue-tncn-theo-quy-doi-voi-tien-luong-tien-cong-186-110493-article.html' },
+  { ten: 'Áp dụng biểu thuế TNCN năm 2026 gồm 5 bậc – Thư Viện Pháp Luật', url: 'https://thuvienphapluat.vn/lao-dong-tien-luong/ap-dung-bieu-thue-thu-nhap-ca-nhan-nam-2026-gom-5-bac-co-dang-ra-sao-53803.html' },
+];
+---
+<Base
+  title="Thuế lương remote cho công ty nước ngoài 2026: tính thuế TNCN theo tháng, quý | thuebanhang.vn"
+  description="Làm remote nhận lương bằng USD từ công ty nước ngoài? Tính thuế TNCN mỗi tháng, mỗi quý theo biểu 5 bậc và giảm trừ gia cảnh mới, kèm hạn tự khai theo quý từ 1/7/2026."
+  active="cong-cu"
+>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="/">Trang chủ</a> / Công cụ / Thuế lương remote</div>
+    <h1>Làm remote cho công ty nước ngoài: mỗi quý nộp bao nhiêu thuế?</h1>
+    <p class="lead">
+      Công ty ở nước ngoài không khấu trừ thuế Việt Nam cho bạn. Từ 1/7/2026 bạn tự khai thuế TNCN theo quý và quyết toán cuối năm.
+      Nhập lương để biết số thuế mỗi tháng, mỗi quý.
+    </p>
+
+    <div class="tool-layout">
+      <form class="card tool-form" data-form novalidate>
+        <fieldset class="q">
+          <legend style="font-size:16px">Lương nhận bằng</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="tien" value="usd" checked /><span>USD</span></label>
+            <label class="choice"><input type="radio" name="tien" value="vnd" /><span>Đồng</span></label>
+          </div>
+        </fieldset>
+        <div class="field-row" data-cur="usd">
+          <label for="luongUsd"><span class="name">Lương gộp mỗi tháng</span><span class="note muted">trước thuế, theo hợp đồng</span></label>
+          <div class="money"><input id="luongUsd" name="luongUsd" data-kind="num" type="text" inputmode="decimal" autocomplete="off" value="2000" /><span aria-hidden="true">USD</span></div>
+        </div>
+        <div class="field-row" data-cur="usd">
+          <label for="tyGia"><span class="name">Tỷ giá</span><span class="note muted">đồng cho 1 USD, theo ngân hàng nơi bạn nhận tiền</span></label>
+          <div class="money"><input id="tyGia" name="tyGia" data-kind="money" type="text" inputmode="numeric" autocomplete="off" value="26.000" /><span aria-hidden="true">đ</span></div>
+        </div>
+        <div class="field-row" data-cur="vnd" hidden>
+          <label for="luongVnd"><span class="name">Lương gộp mỗi tháng</span></label>
+          <div class="money"><input id="luongVnd" name="luongVnd" data-kind="money" type="text" inputmode="numeric" autocomplete="off" value="50.000.000" /><span aria-hidden="true">đ</span></div>
+        </div>
+        <div class="field-row">
+          <label for="phuThuoc"><span class="name">Số người phụ thuộc đã đăng ký</span></label>
+          <select id="phuThuoc" name="phuThuoc" style="flex:1 1 240px">{[0, 1, 2, 3, 4].map((n) => <option value={String(n)}>{n} người</option>)}</select>
+        </div>
+        <div class="field-row">
+          <label for="baoHiem"><span class="name">Bảo hiểm bắt buộc tự đóng mỗi tháng</span><span class="note muted">nếu có</span></label>
+          <div class="money"><input id="baoHiem" name="baoHiem" data-kind="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0" /><span aria-hidden="true">đ</span></div>
+        </div>
+      </form>
+
+      <aside class="tool-result" aria-label="Kết quả" aria-live="polite">
+        <div class="result-dark">
+          <div class="eyebrow">Thuế TNCN ước tính</div>
+          <div>
+            <div class="label">Mỗi quý tự khai, nộp</div>
+            <div class="big" data-out="quarter">0 đ</div>
+          </div>
+          <dl class="rows" style="margin:0">
+            <div><dt>Lương mỗi tháng (quy ra đồng)</dt><dd data-out="gross"></dd></div>
+            <div><dt>Thu nhập tính thuế mỗi tháng</dt><dd data-out="taxable"></dd></div>
+            <div><dt>Thuế mỗi tháng</dt><dd data-out="month"></dd></div>
+            <div><dt>Thuế cả năm</dt><dd data-out="year"></dd></div>
+            <div><dt>Thực nhận mỗi tháng sau thuế</dt><dd data-out="net"></dd></div>
+          </dl>
+          <div class="divider"></div>
+          <div class="eyebrow">Hạn khai quý còn lại năm 2026</div>
+          <dl class="rows" style="margin:0">
+            {deadlines.map((q) => <div><dt>Quý {q.quy}/2026</dt><dd>{fmtDateVi(q.han)}</dd></div>)}
+          </dl>
+          <ul class="assume">
+            <li>Giả định lương đều các tháng; cuối năm quyết toán theo thu nhập thực tế cả năm.</li>
+            <li>Quy định tự khai theo quý áp dụng từ 1/7/2026 (Thông tư 89/2026). Nếu trước đó bạn chưa khai, hãy hỏi cơ quan thuế nơi cư trú cách xử lý các kỳ trước.</li>
+          </ul>
+          <button type="button" class="btn btn-ghost-dark" data-copy>Sao chép đường dẫn kết quả</button>
+        </div>
+        <div class="card next">
+          <h3>Đọc thêm</h3>
+          <a class="btn btn-outline" href="/huong-dan/thue-freelancer-lam-remote-2026"><span>Thuế freelancer và người làm remote</span><span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="prose" style="padding-bottom:16px">
+      <h2 style="font-size:20px">Nguồn</h2>
+      <ul>{sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.ten}</a></li>)}</ul>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { monthlySalaryTax } from '../../lib/pit.js';
+  import { bindSimpleForm } from '../../lib/simple-form.js';
+  import { formatVnd } from '../../lib/tax-rules.js';
+  import { copyLink } from '../../lib/form-state.js';
+
+  const form = document.querySelector('[data-form]') as HTMLFormElement;
+  const out = (k: string) => document.querySelector(`[data-out="${k}"]`) as HTMLElement;
+
+  bindSimpleForm(form, (v) => {
+    const isUsd = v.tien !== 'vnd';
+    for (const el of document.querySelectorAll<HTMLElement>('[data-cur]')) el.hidden = el.dataset.cur !== (isUsd ? 'usd' : 'vnd');
+    const gross = isUsd ? Math.round(v.luongUsd * v.tyGia) : v.luongVnd;
+    const r = monthlySalaryTax({ monthlyGross: gross, dependents: Number(v.phuThuoc), monthlyInsurance: v.baoHiem });
+    out('gross').textContent = formatVnd(gross);
+    out('taxable').textContent = formatVnd(r.taxableMonth);
+    out('month').textContent = formatVnd(r.taxMonth);
+    out('quarter').textContent = formatVnd(r.taxQuarter);
+    out('year').textContent = formatVnd(r.taxYear);
+    out('net').textContent = formatVnd(r.net);
+  });
+  document.querySelector('[data-copy]')?.addEventListener('click', (e) => copyLink(e.currentTarget as HTMLElement));
+</script>

@@ -1,0 +1,13 @@
+---
+import { LEGAL_BASIS, RULES_VERSION } from '../lib/tax-rules.js';
+const [y, m, d] = RULES_VERSION.split('-');
+---
+<section class="card">
+  <h2 style="font-size:18px">Căn cứ pháp lý</h2>
+  <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5">
+    {LEGAL_BASIS.map((b) => (
+      <li><strong>{b.ten}:</strong> {b.noiDung} <a href={b.url} rel="noopener" target="_blank">Xem nguồn</a></li>
+    ))}
+  </ul>
+  <p class="fineprint" style="margin-top:14px">Kiểm tra lần cuối: {d}/{m}/{y}. Công cụ chưa được kế toán hay đại lý thuế rà soát; kết quả chỉ để tham khảo.</p>
+</section>

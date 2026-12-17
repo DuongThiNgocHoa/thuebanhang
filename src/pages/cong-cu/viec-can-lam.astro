@@ -1,0 +1,210 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CHECKLIST_SOURCES } from '../../lib/checklist.js';
+
+const questions = [
+  {
+    legend: '1. Bạn bán ở đâu?',
+    type: 'checkbox',
+    options: [
+      { name: 'san', value: '1', label: 'Shopee, TikTok Shop, Lazada', checked: true },
+      { name: 'tuBan', value: '1', label: 'Facebook, Zalo, website, cửa hàng', checked: false },
+    ],
+  },
+  {
+    legend: '2. Doanh thu cả năm 2026 (mọi kênh cộng lại) khoảng bao nhiêu?',
+    type: 'radio',
+    options: [
+      { name: 'doanhThu', value: 'duoi_1ty', label: 'Từ 1 tỷ trở xuống', checked: true },
+      { name: 'doanhThu', value: '1_3ty', label: 'Trên 1 tỷ đến 3 tỷ', checked: false },
+      { name: 'doanhThu', value: 'tren_3ty', label: 'Trên 3 tỷ', checked: false },
+    ],
+  },
+  {
+    legend: '3. Bạn bắt đầu bán từ khi nào?',
+    type: 'radio',
+    options: [
+      { name: 'batDau', value: 'truoc_2026', label: 'Trước năm 2026', checked: true },
+      { name: 'batDau', value: 'nua_dau_2026', label: 'Tháng 1 đến 6/2026', checked: false },
+      { name: 'batDau', value: 'nua_cuoi_2026', label: 'Tháng 7 đến 12/2026', checked: false },
+    ],
+  },
+  {
+    legend: '4. Bạn có bán lẻ trực tiếp tại cửa hàng hoặc bán đồ ăn uống không?',
+    type: 'radio',
+    options: [
+      { name: 'banLe', value: '0', label: 'Không', checked: true },
+      { name: 'banLe', value: '1', label: 'Có', checked: false },
+    ],
+  },
+];
+---
+<Base
+  title="Tôi cần làm gì về thuế năm 2026? Danh sách việc và lịch hạn cho người bán online | thuebanhang.vn"
+  description="Trả lời 4 câu hỏi, nhận danh sách việc thuế năm 2026 dành riêng cho bạn: ghi sổ nào, khai khi nào, có phải dùng hóa đơn điện tử không, kèm lịch hạn nộp thêm vào Google Calendar."
+  active="cong-cu"
+>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="/">Trang chủ</a> / Công cụ / Tôi cần làm gì?</div>
+    <h1>Năm 2026, tôi cần làm gì về thuế?</h1>
+    <p class="lead">
+      Từ 2026 người bán tự kê khai thay cho thuế khoán. Trả lời 4 câu hỏi để nhận danh sách việc cần làm và lịch hạn nộp dành riêng cho bạn.
+    </p>
+
+    <form class="card" data-checklist-form novalidate style="margin:28px 0">
+      <div class="q-grid">
+        {questions.map((q) => (
+          <fieldset class="q">
+            <legend>{q.legend}</legend>
+            <div class="choices">
+              {q.options.map((o) => (
+                <label class="choice">
+                  <input type={q.type} name={o.name} value={o.value} checked={o.checked} />
+                  <span>{o.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+      </div>
+      <p class="muted" style="margin:20px 0 0" data-out="hint" hidden>Chọn ít nhất một nơi bán.</p>
+    </form>
+
+    <section aria-live="polite" style="padding-bottom:16px">
+      <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <h2 style="margin:0">Việc của bạn</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <button type="button" class="btn btn-primary" data-ics>Tải lịch hạn (.ics)</button>
+          <button type="button" class="btn btn-outline" data-copy>Sao chép đường dẫn</button>
+        </div>
+      </div>
+      <p class="muted" style="margin:0 0 16px">Tệp lịch mở được bằng Google Calendar, lịch iPhone, Outlook; mỗi hạn có nhắc trước 7 ngày.</p>
+
+      <h3 style="font-size:18px;margin:24px 0 8px">Có hạn cụ thể</h3>
+      <ol class="task-list" data-out="dated"></ol>
+      <h3 style="font-size:18px;margin:32px 0 8px">Làm thường xuyên hoặc khi phát sinh</h3>
+      <ol class="task-list" data-out="ongoing"></ol>
+    </section>
+
+    <template id="task-tpl">
+      <li class="task">
+        <div class="when"><strong data-f="date"></strong><span class="tag" data-f="tag" hidden></span></div>
+        <div class="body">
+          <h3 data-f="title"></h3>
+          <p data-f="detail"></p>
+          <div class="links" data-f="links"></div>
+        </div>
+      </li>
+    </template>
+
+    <div class="prose" style="padding-top:24px">
+      <h2>Lưu ý</h2>
+      <p>
+        Danh sách tổng hợp theo Nghị định 68/2026 (sửa bởi Nghị định 141/2026), Thông tư 152/2025 về sổ sách và Nghị định 117/2025 về việc sàn
+        khấu trừ thuế. Một số điểm chưa có hướng dẫn rõ được ghi ngay trong từng việc. Danh sách chỉ để tham khảo; khi chưa chắc, hãy hỏi cơ quan
+        thuế quản lý nơi bạn cư trú hoặc kinh doanh.
+      </p>
+      <h2 style="font-size:20px">Nguồn</h2>
+      <ul>{CHECKLIST_SOURCES.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.ten}</a></li>)}</ul>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { buildChecklist, toIcs, googleCalendarUrl, fmtDateVi } from '../../lib/checklist.js';
+  import { copyLink } from '../../lib/form-state.js';
+
+  const form = document.querySelector('[data-checklist-form]') as HTMLFormElement;
+  const tpl = document.getElementById('task-tpl') as HTMLTemplateElement;
+  const out = (k: string) => document.querySelector(`[data-out="${k}"]`) as HTMLElement;
+  let current: ReturnType<typeof buildChecklist> = [];
+
+  // Khôi phục câu trả lời từ đường dẫn chia sẻ.
+  const p = new URLSearchParams(location.search);
+  if ([...p.keys()].length) {
+    (form.elements.namedItem('san') as HTMLInputElement).checked = p.get('san') === '1';
+    (form.elements.namedItem('tuBan') as HTMLInputElement).checked = p.get('tuBan') === '1';
+    for (const name of ['doanhThu', 'batDau', 'banLe']) {
+      const v = p.get(name);
+      const el = v && form.querySelector<HTMLInputElement>(`input[name="${name}"][value="${CSS.escape(v)}"]`);
+      if (el) el.checked = true;
+    }
+  }
+
+  const todayIso = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+  const daysUntil = (iso: string) => Math.round((Date.parse(`${iso}T00:00:00Z`) - Date.parse(`${todayIso()}T00:00:00Z`)) / 86_400_000);
+
+  function link(href: string, text: string, external = false) {
+    const a = document.createElement('a');
+    a.href = href;
+    a.textContent = text;
+    if (external) { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  }
+
+  function render(item: (typeof current)[number]) {
+    const li = (tpl.content.firstElementChild as HTMLElement).cloneNode(true) as HTMLElement;
+    const f = (k: string) => li.querySelector(`[data-f="${k}"]`) as HTMLElement;
+    f('title').textContent = item.tieuDe;
+    f('detail').textContent = item.chiTiet;
+    if (item.han) {
+      f('date').textContent = fmtDateVi(item.han);
+      const d = daysUntil(item.han);
+      const tag = f('tag');
+      if (d < 0) { tag.textContent = 'Đã qua hạn'; tag.className = 'tag tag-past'; tag.hidden = false; }
+      else if (d <= 30) { tag.textContent = d === 0 ? 'Hạn hôm nay' : `Còn ${d} ngày`; tag.className = 'tag tag-warn'; tag.hidden = false; }
+      if (d >= 0) f('links').append(link(googleCalendarUrl(item), 'Thêm vào Google Calendar', true));
+    } else {
+      f('date').textContent = '';
+      (li.querySelector('.when') as HTMLElement).hidden = true;
+    }
+    if (item.lienKet) f('links').append(link(item.lienKet.href, `${item.lienKet.nhan} →`));
+    return li;
+  }
+
+  function run() {
+    const get = (n: string) => (form.querySelector<HTMLInputElement>(`input[name="${n}"]:checked`)?.value ?? '');
+    const answers = {
+      san: (form.elements.namedItem('san') as HTMLInputElement).checked,
+      tuBan: (form.elements.namedItem('tuBan') as HTMLInputElement).checked,
+      doanhThu: get('doanhThu') as 'duoi_1ty' | '1_3ty' | 'tren_3ty',
+      batDau: get('batDau') as 'truoc_2026' | 'nua_dau_2026' | 'nua_cuoi_2026',
+      banLe: get('banLe') === '1',
+    };
+    out('hint').hidden = answers.san || answers.tuBan;
+
+    const q = new URLSearchParams({
+      san: answers.san ? '1' : '0', tuBan: answers.tuBan ? '1' : '0',
+      doanhThu: answers.doanhThu, batDau: answers.batDau, banLe: answers.banLe ? '1' : '0',
+    });
+    history.replaceState(null, '', `?${q}`);
+
+    current = buildChecklist(answers);
+    const dated = current.filter((x) => x.han).sort((a, b) => a.han!.localeCompare(b.han!));
+    // Hạn chưa tới lên trước, hạn đã qua xuống cuối.
+    const upcoming = dated.filter((x) => daysUntil(x.han!) >= 0);
+    const past = dated.filter((x) => daysUntil(x.han!) < 0);
+    out('dated').replaceChildren(...[...upcoming, ...past].map(render));
+    out('ongoing').replaceChildren(...current.filter((x) => !x.han).map(render));
+    (document.querySelector('[data-ics]') as HTMLButtonElement).disabled = upcoming.length === 0;
+  }
+
+  form.addEventListener('change', run);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  run();
+
+  document.querySelector('[data-ics]')?.addEventListener('click', () => {
+    const upcoming = current.filter((x) => x.han && daysUntil(x.han) >= 0);
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const blob = new Blob([toIcs(upcoming, stamp)], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'lich-thue-2026-thuebanhang.ics';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  document.querySelector('[data-copy]')?.addEventListener('click', (e) => copyLink(e.currentTarget as HTMLElement));
+</script>

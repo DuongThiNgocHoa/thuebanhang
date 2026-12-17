@@ -1,0 +1,111 @@
+---
+import Base from '../../layouts/Base.astro';
+import CostForm from '../../components/CostForm.astro';
+---
+<Base
+  title="Tính lãi thực mỗi đơn Shopee, TikTok Shop sau phí sàn và thuế 2026 | thuebanhang.vn"
+  description="Bán 1 đơn thực lãi bao nhiêu sau hoa hồng, phí thanh toán, phí dịch vụ, quảng cáo, vận chuyển và thuế sàn khấu trừ? Nhập số của bạn, xem ngay giá hòa vốn."
+  active="cong-cu"
+>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="/">Trang chủ</a> / Công cụ / Lãi thực mỗi đơn</div>
+    <h1>Bán một đơn, bạn thực lãi bao nhiêu?</h1>
+    <p class="lead">
+      Năm 2026 phí sàn tăng liên tục. Nhập giá bán, giá vốn và các loại phí của gian hàng để thấy tiền lãi thật sau phí sàn, quảng cáo và thuế sàn khấu trừ.
+    </p>
+    <div class="tool-layout">
+      <CostForm mode="profit" />
+      <aside class="tool-result" aria-label="Kết quả" aria-live="polite">
+        <div class="result-dark">
+          <div class="eyebrow">Kết quả mỗi đơn</div>
+          <div>
+            <div class="label">Lãi thực</div>
+            <div class="big" data-out="profit">0 đ</div>
+            <div class="label" data-out="margin"></div>
+          </div>
+          <dl class="rows" style="margin:0">
+            <div><dt>Giá bán</dt><dd data-out="price"></dd></div>
+            <div><dt>Phí sàn (cộng các loại)</dt><dd data-out="fees"></dd></div>
+            <div><dt>Quảng cáo</dt><dd data-out="ads"></dd></div>
+            <div><dt>Thuế sàn khấu trừ</dt><dd data-out="tax"></dd></div>
+            <div><dt>Giá vốn, đóng gói, vận chuyển</dt><dd data-out="goods"></dd></div>
+          </dl>
+          <div class="divider"></div>
+          <dl class="rows" style="margin:0">
+            <div><dt>Phí sàn chiếm</dt><dd data-out="feeShare"></dd></div>
+            <div><dt>Giá hòa vốn</dt><dd data-out="breakEven"></dd></div>
+          </dl>
+          <div data-out="monthlyBox" hidden>
+            <div class="divider" style="margin-bottom:12px"></div>
+            <dl class="rows" style="margin:0">
+              <div><dt>Doanh thu cả tháng</dt><dd data-out="mRevenue"></dd></div>
+              <div><dt>Lãi cả tháng</dt><dd data-out="mProfit"></dd></div>
+            </dl>
+          </div>
+          <p class="verdict" data-out="verdict"></p>
+          <button type="button" class="btn btn-ghost-dark" data-copy>Sao chép đường dẫn kết quả</button>
+        </div>
+        <div class="card next">
+          <h3>Công cụ liên quan</h3>
+          <a class="btn btn-outline" data-price-link href="/cong-cu/tinh-gia-ban"><span>Phải bán giá bao nhiêu để lãi?</span><span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" href="/cong-cu/hoan-thue-san"><span>Thuế sàn đã trừ có được hoàn?</span><span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+    </div>
+    <div class="prose" style="padding-bottom:16px">
+      <h2>Cách tính</h2>
+      <ol>
+        <li>Các loại phí tính theo % (hoa hồng, thanh toán, dịch vụ, quảng cáo) và thuế sàn khấu trừ được tính trên giá bán.</li>
+        <li>Cộng thêm phí cố định mỗi đơn, giá vốn, đóng gói, vận chuyển bạn chịu.</li>
+        <li>Lãi thực = giá bán − tất cả các khoản trên. Giá hòa vốn là giá mà tại đó lãi bằng 0.</li>
+      </ol>
+      <p>
+        Thuế sàn khấu trừ (1,5% với hàng hóa) là tiền nộp thay, không phải phí. Nếu cả năm doanh thu mọi kênh của bạn từ 1 tỷ trở xuống,
+        bạn có thể đề nghị hoàn khoản này; khi đó lãi thực cao hơn con số hiển thị. Bỏ chọn ô "Tính cả thuế" để xem lãi không tính khoản này.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { profitPerOrder } from '../../lib/profit.js';
+  import { formatVnd } from '../../lib/tax-rules.js';
+  import { bindCostForm } from '../../lib/cost-form.js';
+  import { copyLink } from '../../lib/form-state.js';
+
+  const form = document.querySelector('[data-cost-form]') as HTMLFormElement;
+  const out = (k: string) => document.querySelector(`[data-out="${k}"]`) as HTMLElement;
+  const pctTxt = (x: number) => `${(x * 100).toLocaleString('vi-VN', { maximumFractionDigits: 1 })}%`;
+
+  bindCostForm(form, (s: any) => {
+    const r = profitPerOrder(s);
+    out('profit').textContent = formatVnd(r.profit);
+    out('profit').style.color = r.profit < 0 ? '#f6a38a' : '';
+    out('margin').textContent = r.price ? `Biên lãi ${pctTxt(r.margin)} trên giá bán` : '';
+    out('price').textContent = formatVnd(r.price);
+    out('fees').textContent = formatVnd(r.platformFees);
+    out('ads').textContent = formatVnd(r.lines.ads);
+    out('tax').textContent = formatVnd(r.lines.tax);
+    out('goods').textContent = formatVnd(r.lines.cost + r.lines.packaging + r.lines.shipping);
+    out('feeShare').textContent = pctTxt(r.platformFeeShare);
+    out('breakEven').textContent = r.breakEvenPrice ? formatVnd(r.breakEvenPrice) : '—';
+    out('monthlyBox').hidden = !r.monthly;
+    if (r.monthly) {
+      out('mRevenue').textContent = formatVnd(r.monthly.revenue);
+      out('mProfit').textContent = formatVnd(r.monthly.profit);
+    }
+    out('verdict').textContent = !r.price
+      ? 'Nhập giá bán để xem kết quả.'
+      : r.profit < 0
+        ? 'Đơn này đang lỗ. Hãy xem giá hòa vốn hoặc dùng công cụ tính giá bán.'
+        : r.margin < 0.1
+          ? 'Biên lãi dưới 10%: chỉ cần thêm voucher hoặc hoàn hàng là có thể lỗ.'
+          : 'Đơn này có lãi. Nhớ cộng cả chi phí hoàn hàng, đổi trả nếu ngành của bạn hay gặp.';
+    const link = document.querySelector('[data-price-link]') as HTMLAnchorElement;
+    const q = new URLSearchParams(location.search);
+    q.delete('price');
+    q.delete('orders');
+    link.href = `/cong-cu/tinh-gia-ban${q.toString() ? `?${q}` : ''}`;
+  });
+  document.querySelector('[data-copy]')?.addEventListener('click', (e) => copyLink(e.currentTarget as HTMLElement));
+</script>

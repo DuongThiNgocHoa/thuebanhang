@@ -1,0 +1,161 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ACTIVITIES, PIT_SOURCES } from '../../lib/pit.js';
+---
+<Base
+  title="Freelancer, KOC, YouTuber có nên đăng ký kinh doanh? So sánh thuế 2026 | thuebanhang.vn"
+  description="Từ 1/7/2026, thu nhập của người không đăng ký kinh doanh có thể bị tính như tiền lương, thuế lũy tiến tới 35%. Nhập thu nhập năm để so sánh với cách tính theo doanh thu, ngưỡng 1 tỷ."
+  active="cong-cu"
+>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="/">Trang chủ</a> / Công cụ / Có nên đăng ký kinh doanh?</div>
+    <h1>Freelancer, KOC, YouTuber: có nên đăng ký kinh doanh?</h1>
+    <p class="lead">
+      Từ 1/7/2026, thù lao của người làm dịch vụ mà không đăng ký kinh doanh có thể bị tính như tiền lương, theo biểu lũy tiến tới 35%.
+      Đã đăng ký thì tính theo doanh thu, từ 1 tỷ trở xuống không phải nộp. Nhập thu nhập để xem hai cách chênh nhau bao nhiêu.
+    </p>
+
+    <div class="tool-layout">
+      <form class="card tool-form" data-form novalidate>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <label for="thuNhap"><span style="font-size:17px;font-weight:700">1. Tổng thu nhập cả năm 2026</span></label>
+          <div class="money" style="flex:none"><input id="thuNhap" name="thuNhap" data-kind="money" type="text" inputmode="numeric" autocomplete="off" value="500.000.000" /><span aria-hidden="true">đ</span></div>
+          <p class="muted" style="margin:0">Cộng mọi nguồn: dự án, hoa hồng affiliate, tiền quảng cáo, tài trợ. Thu nhập bằng ngoại tệ thì quy ra đồng.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <label for="hoatDong" style="font-size:17px;font-weight:700">2. Bạn làm gì?</label>
+          <select id="hoatDong" name="hoatDong">
+            {Object.entries(ACTIVITIES).map(([id, a]) => <option value={id}>{a.nhan}</option>)}
+          </select>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <label for="phuThuoc" style="font-size:17px;font-weight:700">3. Số người phụ thuộc đã đăng ký</label>
+          <select id="phuThuoc" name="phuThuoc" style="max-width:200px">
+            {[0, 1, 2, 3, 4].map((n) => <option value={String(n)}>{n} người</option>)}
+          </select>
+        </div>
+        <details>
+          <summary style="font-weight:600;cursor:pointer">Khoản giảm trừ khác (không bắt buộc)</summary>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
+            <div class="field-row"><label for="baoHiem"><span class="name">Bảo hiểm bắt buộc tự đóng cả năm</span></label><div class="money"><input id="baoHiem" name="baoHiem" data-kind="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0" /><span aria-hidden="true">đ</span></div></div>
+            <div class="field-row"><label for="yTe"><span class="name">Chi phí khám chữa bệnh</span><span class="note muted">tối đa 23 triệu/năm</span></label><div class="money"><input id="yTe" name="yTe" data-kind="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0" /><span aria-hidden="true">đ</span></div></div>
+            <div class="field-row"><label for="giaoDuc"><span class="name">Học phí, đào tạo kỹ năng</span><span class="note muted">tối đa 24 triệu/năm</span></label><div class="money"><input id="giaoDuc" name="giaoDuc" data-kind="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0" /><span aria-hidden="true">đ</span></div></div>
+          </div>
+        </details>
+      </form>
+
+      <aside class="tool-result" aria-label="Kết quả" aria-live="polite">
+        <div class="result-dark">
+          <div class="eyebrow">So sánh thuế cả năm</div>
+          <div>
+            <div class="label">Không đăng ký kinh doanh (tính như tiền lương)</div>
+            <div class="big" data-out="salary">0 đ</div>
+            <div class="label" data-out="salaryRate"></div>
+          </div>
+          <div>
+            <div class="label">Đăng ký kinh doanh (tính theo doanh thu)</div>
+            <div class="big" data-out="business">0 đ</div>
+            <div class="label" data-out="businessRate"></div>
+          </div>
+          <div class="divider"></div>
+          <div>
+            <div class="label" data-out="diffLabel"></div>
+            <div class="highlight" data-out="diff"></div>
+          </div>
+          <p class="verdict" data-out="verdict"></p>
+          <dl class="rows" style="margin:0">
+            <div><dt>Thu nhập tính thuế (cách 1)</dt><dd data-out="taxable"></dd></div>
+            <div><dt>Tổng giảm trừ (cách 1)</dt><dd data-out="deduct"></dd></div>
+            <div data-row="biz"><dt>GTGT + TNCN (cách 2)</dt><dd data-out="bizParts"></dd></div>
+          </dl>
+          <ul class="assume">
+            <li>Cơ quan thuế xếp loại thu nhập theo bản chất giao dịch, không theo tên gọi; đăng ký rồi vẫn cần hợp đồng, chứng từ phù hợp.</li>
+            <li>Cách 2 giả định thuế GTGT tính trên toàn bộ doanh thu khi vượt 1 tỷ; điểm này chưa có hướng dẫn rõ.</li>
+          </ul>
+          <button type="button" class="btn btn-ghost-dark" data-copy>Sao chép đường dẫn kết quả</button>
+        </div>
+        <div class="card next">
+          <h3>Công cụ liên quan</h3>
+          <a class="btn btn-outline" href="/cong-cu/thu-nhap-youtube"><span>Thu nhập YouTube thực nhận</span><span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" href="/cong-cu/thue-luong-remote"><span>Thuế lương remote công ty nước ngoài</span><span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="prose" style="display:flex;flex-direction:column;gap:28px;padding-bottom:16px">
+      <section>
+        <h2>Hai cách tính khác nhau thế nào?</h2>
+        <p><strong>Cách 1, như tiền lương, tiền công:</strong> theo Nghị định 253/2026 (hiệu lực 1/7/2026), thù lao từ cung cấp dịch vụ của cá nhân không đăng ký kinh doanh, không đăng ký thuế có thể được xác định là tiền lương, tiền công. Thu nhập trừ giảm trừ gia cảnh (15,5 triệu/tháng cho bản thân, 6,2 triệu/tháng mỗi người phụ thuộc), phần còn lại tính theo biểu 5 bậc từ 5% đến 35%. Bên trả từ 5 triệu đồng/lần trở lên tạm khấu trừ 10%, cuối năm quyết toán.</p>
+        <p><strong>Cách 2, theo doanh thu:</strong> khi đăng ký hộ kinh doanh hoặc đăng ký thuế cho hoạt động kinh doanh, doanh thu cả năm từ 1 tỷ trở xuống không phải nộp thuế GTGT, TNCN. Trên 1 tỷ, thuế TNCN tính theo tỷ lệ trên phần vượt (dịch vụ 2%, nội dung số 5%), cộng thuế GTGT.</p>
+      </section>
+      <section>
+        <h2>Câu hỏi thường gặp</h2>
+        <div class="faq">
+          <details><summary>Thu nhập thấp thì cách nào có lợi?</summary><p>Nếu thu nhập mỗi tháng không vượt mức giảm trừ (15,5 triệu, cộng 6,2 triệu cho mỗi người phụ thuộc), cách 1 cũng không phải nộp thuế. Chênh lệch lớn nhất rơi vào khoảng thu nhập từ vài trăm triệu đến 1 tỷ đồng mỗi năm.</p></details>
+          <details><summary>Đăng ký kinh doanh có mất gì không?</summary><p>Bạn phải thông báo doanh thu hằng năm, ghi sổ doanh thu, và khi vượt 1 tỷ thì khai thuế theo quý, dùng hóa đơn điện tử. Xem danh sách việc ở <a href="/cong-cu/viec-can-lam">công cụ Tôi cần làm gì</a>.</p></details>
+          <details><summary>Nhận tiền từ nước ngoài (YouTube, Upwork) thì ai khấu trừ?</summary><p>Phần lớn nền tảng nước ngoài không khấu trừ thuế Việt Nam, nên bạn tự kê khai. Thu nhập vẫn phải cộng vào để tính thuế theo một trong hai cách trên.</p></details>
+          <details><summary>Bị trừ 10% rồi thì xong chưa?</summary><p>Chưa. 10% chỉ là tạm khấu trừ. Khi quyết toán, nếu tính theo biểu lũy tiến mà số thuế cao hơn thì nộp thêm, thấp hơn thì được hoàn.</p></details>
+        </div>
+      </section>
+      <section>
+        <h2 style="font-size:20px">Nguồn</h2>
+        <ul>{PIT_SOURCES.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.ten}</a></li>)}</ul>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { compareRoutes } from '../../lib/pit.js';
+  import { bindSimpleForm } from '../../lib/simple-form.js';
+  import { formatVnd } from '../../lib/tax-rules.js';
+  import { copyLink } from '../../lib/form-state.js';
+
+  const form = document.querySelector('[data-form]') as HTMLFormElement;
+  const out = (k: string) => document.querySelector(`[data-out="${k}"]`) as HTMLElement;
+  const pct = (r: number) => `${(r * 100).toLocaleString('vi-VN', { maximumFractionDigits: 1 })}% thu nhập`;
+
+  bindSimpleForm(form, (v) => {
+    const c = compareRoutes({
+      income: v.thuNhap, activity: v.hoatDong, dependents: Number(v.phuThuoc),
+      insurance: v.baoHiem, health: v.yTe, education: v.giaoDuc,
+    });
+    out('salary').textContent = formatVnd(c.salary.tax);
+    out('salaryRate').textContent = c.salary.income ? pct(c.salary.effectiveRate) : '';
+    out('taxable').textContent = formatVnd(c.salary.taxable);
+    out('deduct').textContent = formatVnd(c.salary.totalDeduction);
+
+    if (c.business.tax === null) {
+      out('business').textContent = '—';
+      out('businessRate').textContent = 'Trên 3 tỷ: bắt buộc tính theo thu nhập, cần kế toán.';
+      out('diffLabel').textContent = 'Ngoài phạm vi công cụ';
+      out('diff').textContent = '—';
+      out('verdict').textContent = 'Với doanh thu trên 3 tỷ, thuế TNCN tính trên doanh thu trừ chi phí. Bạn nên nhờ kế toán hoặc đại lý thuế.';
+      (document.querySelector('[data-row="biz"]') as HTMLElement).hidden = true;
+      return;
+    }
+    (document.querySelector('[data-row="biz"]') as HTMLElement).hidden = false;
+    out('business').textContent = formatVnd(c.business.tax);
+    out('businessRate').textContent = c.business.status === 'duoi_nguong' ? 'Từ 1 tỷ trở xuống: không phải nộp' : pct(c.business.effectiveRate!);
+    out('bizParts').textContent = `${formatVnd(c.business.gtgt!)} + ${formatVnd(c.business.tncn!)}`;
+    const d = c.diff!;
+    if (!c.salary.income) {
+      out('diffLabel').textContent = 'Chênh lệch';
+      out('diff').textContent = '—';
+      out('verdict').textContent = 'Nhập thu nhập cả năm để so sánh.';
+    } else if (d > 0) {
+      out('diffLabel').textContent = 'Đăng ký kinh doanh nộp ít hơn';
+      out('diff').textContent = formatVnd(d);
+      out('verdict').textContent = 'Với thu nhập này, đăng ký kinh doanh có lợi hơn về thuế. Nhớ tính thêm công sức ghi sổ, thông báo doanh thu và khai thuế.';
+    } else if (d < 0) {
+      out('diffLabel').textContent = 'Tính như tiền lương nộp ít hơn';
+      out('diff').textContent = formatVnd(-d);
+      out('verdict').textContent = 'Với thu nhập này, cách tính như tiền lương nộp ít hơn, chủ yếu nhờ giảm trừ gia cảnh.';
+    } else {
+      out('diffLabel').textContent = 'Hai cách bằng nhau';
+      out('diff').textContent = formatVnd(0);
+      out('verdict').textContent = 'Thu nhập chưa vượt mức giảm trừ: cả hai cách đều không phải nộp thuế.';
+    }
+  });
+  document.querySelector('[data-copy]')?.addEventListener('click', (e) => copyLink(e.currentTarget as HTMLElement));
+</script>

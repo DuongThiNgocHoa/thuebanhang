@@ -1,0 +1,126 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChannelForm from '../../components/ChannelForm.astro';
+import LegalBasis from '../../components/LegalBasis.astro';
+---
+<Base
+  title="Tính thuế bán hàng nhiều sàn 2026: Shopee, TikTok Shop, Lazada | thuebanhang.vn"
+  description="Bán trên nhiều sàn và mạng xã hội? Cộng doanh thu mọi kênh, xem sàn đã khấu trừ bao nhiêu, phần nào phải tự kê khai và còn phải nộp thêm hay được hoàn."
+  active="cong-cu"
+>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="/">Trang chủ</a> / Công cụ / Thuế bán nhiều sàn</div>
+    <h1>Tính thuế bán hàng trên nhiều sàn 2026</h1>
+    <p class="lead">
+      Cộng doanh thu mọi kênh để xét ngưỡng 1 tỷ, xem sàn đã khấu trừ bao nhiêu và phần nào bạn còn phải tự kê khai.
+      Dành cho cá nhân, hộ kinh doanh bán trên Shopee, TikTok Shop, Lazada và mạng xã hội.
+    </p>
+
+    <div class="tool-layout">
+      <ChannelForm defaults={{ shopee: 700000000, tiktok: 450000000 }} />
+
+      <aside class="tool-result" aria-label="Kết quả" aria-live="polite">
+        <div class="result-dark">
+          <div class="eyebrow">Kết quả ước tính</div>
+          <div>
+            <div class="label">Tổng doanh thu mọi kênh</div>
+            <div class="big" data-out="total">0 đ</div>
+          </div>
+          <dl class="rows" style="margin:0">
+            <div><dt>Doanh thu sàn khấu trừ thay</dt><dd data-out="platform"></dd></div>
+            <div><dt>Doanh thu bạn tự kê khai</dt><dd data-out="self"></dd></div>
+            <div><dt data-out="withheldLabel">Sàn đã khấu trừ (GTGT + TNCN)</dt><dd data-out="withheld"></dd></div>
+            <div><dt>Thuế cả năm (ước tính)</dt><dd data-out="owed"></dd></div>
+          </dl>
+          <div class="divider"></div>
+          <div>
+            <div class="label" data-out="mainLabel"></div>
+            <div class="highlight" data-out="main">0 đ</div>
+          </div>
+          <p class="verdict" data-out="verdict"></p>
+          <div class="alert" data-out="invoice" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 9v4M12 17h.01M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path></svg>
+            <span>Doanh thu trên 1 tỷ: bạn phải dùng hóa đơn điện tử có mã của cơ quan thuế, kể cả khi sàn đã khấu trừ thuế.</span>
+          </div>
+          <ul class="assume" data-out="assumptions"></ul>
+          <button type="button" class="btn btn-ghost-dark" data-copy>Sao chép đường dẫn kết quả</button>
+        </div>
+        <div class="card next">
+          <h3>Công cụ liên quan</h3>
+          <a class="btn btn-outline" href="/cong-cu/hoan-thue-san"><span>Sàn đã trừ thuế, có được hoàn không?</span><span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="prose" style="display:flex;flex-direction:column;gap:28px;padding-bottom:16px">
+      <section>
+        <h2>Cách công cụ tính</h2>
+        <ol>
+          <li>Cộng doanh thu mọi kênh để xét ngưỡng 1 tỷ đồng/năm.</li>
+          <li>Tách doanh thu trên sàn có chức năng thanh toán: sàn đã khấu trừ và nộp thay theo từng đơn.</li>
+          <li>Doanh thu qua Facebook, Zalo, website, cửa hàng: không ai khấu trừ, bạn tự kê khai.</li>
+          <li>Nếu vượt 1 tỷ: thuế TNCN tính theo tỷ lệ trên phần doanh thu vượt 1 tỷ; thuế GTGT giả định tính trên toàn bộ doanh thu, có thể giảm 20% theo Nghị định 174/2025 nếu bạn chọn.</li>
+          <li>So thuế cả năm với số sàn đã trừ để biết còn phải nộp thêm hay nộp thừa.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>Câu hỏi thường gặp</h2>
+        <div class="faq">
+          <details><summary>Sàn đã trừ 1,5% rồi, tôi còn phải làm gì không?</summary><p>Nếu chỉ bán trên sàn và tổng doanh thu từ 1 tỷ trở xuống, bạn không phải nộp thêm và có thể đề nghị hoàn số đã bị trừ. Nếu có doanh thu ngoài sàn hoặc vượt 1 tỷ, bạn cần tự kê khai phần còn thiếu.</p></details>
+          <details><summary>Mỗi sàn có khấu trừ trùng không?</summary><p>Không. Mỗi sàn chỉ khấu trừ trên doanh thu phát sinh tại sàn đó.</p></details>
+          <details><summary>Doanh thu trên 3 tỷ thì sao?</summary><p>Thuế TNCN bắt buộc tính theo thu nhập (doanh thu trừ chi phí hợp lý), cần sổ sách kế toán. Công cụ này không ước tính trường hợp đó.</p></details>
+        </div>
+      </section>
+      <LegalBasis />
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { analyze, formatVnd } from '../../lib/tax-rules.js';
+  import { bindForm, copyLink } from '../../lib/form-state.js';
+
+  const form = document.querySelector('[data-channel-form]') as HTMLFormElement;
+  const out = (k: string) => document.querySelector(`[data-out="${k}"]`) as HTMLElement;
+
+  bindForm(form, (state) => {
+    const r = analyze(state);
+    out('total').textContent = formatVnd(r.total);
+    out('platform').textContent = formatVnd(r.platform);
+    out('self').textContent = formatVnd(r.selfDeclared);
+    out('withheld').textContent = formatVnd(r.withheld.tong);
+    out('withheldLabel').textContent = r.withheld.actual ? 'Sàn đã khấu trừ (theo chứng từ)' : 'Sàn đã khấu trừ (ước tính)';
+    out('owed').textContent = r.owed ? formatVnd(r.owed.tong) : '—';
+    out('invoice').hidden = !r.invoiceRequired;
+    out('assumptions').innerHTML = '';
+    for (const a of r.assumptions) {
+      const li = document.createElement('li');
+      li.textContent = a;
+      out('assumptions').append(li);
+    }
+
+    if (r.status === 'phuong_phap_thu_nhap') {
+      out('mainLabel').textContent = 'Ngoài phạm vi công cụ';
+      out('main').textContent = '—';
+      out('verdict').textContent = 'Doanh thu trên 3 tỷ: thuế TNCN bắt buộc tính theo thu nhập. Bạn nên nhờ kế toán hoặc đại lý thuế.';
+    } else if (r.balance > 0) {
+      out('mainLabel').textContent = 'Còn phải tự nộp thêm (ước tính)';
+      out('main').textContent = formatVnd(r.balance);
+      out('verdict').textContent = 'Phần này chủ yếu đến từ doanh thu ngoài sàn mà không ai khấu trừ thay.';
+    } else if (r.balance < 0) {
+      out('mainLabel').textContent = 'Nộp thừa, có thể đề nghị hoàn';
+      out('main').textContent = formatVnd(r.refundable);
+      out('verdict').textContent =
+        r.status === 'duoi_nguong'
+          ? 'Doanh thu từ 1 tỷ trở xuống: bạn không phải nộp thuế năm 2026; số sàn đã trừ là tiền nộp thừa.'
+          : 'Số sàn đã trừ nhiều hơn thuế cả năm ước tính.';
+    } else {
+      out('mainLabel').textContent = 'Không phải nộp thêm';
+      out('main').textContent = formatVnd(0);
+      out('verdict').textContent =
+        r.status === 'duoi_nguong' ? 'Doanh thu từ 1 tỷ trở xuống: bạn không phải nộp thuế GTGT, TNCN năm 2026.' : 'Số sàn đã trừ vừa đủ.';
+    }
+  });
+
+  document.querySelector('[data-copy]')?.addEventListener('click', (e) => copyLink(e.currentTarget as HTMLElement));
+</script>

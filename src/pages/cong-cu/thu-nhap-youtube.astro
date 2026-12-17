@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro';
+import { YOUTUBE_SOURCES } from '../../lib/youtube.js';
+---
+<Base
+  title="Thu nhập YouTube thực nhận 2026: Google trừ thuế Mỹ bao nhiêu, còn nộp thuế Việt Nam không? | thuebanhang.vn"
+  description="Nhập doanh thu AdSense mỗi tháng và tỷ lệ người xem ở Mỹ: xem Google giữ lại bao nhiêu thuế Mỹ, tiền thực nhận và thuế Việt Nam năm 2026 theo hai cách tính."
+  active="cong-cu"
+>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="/">Trang chủ</a> / Công cụ / Thu nhập YouTube thực nhận</div>
+    <h1>Thu nhập YouTube: Google trừ bao nhiêu, bạn nộp thuế bao nhiêu?</h1>
+    <p class="lead">
+      Google giữ lại thuế Mỹ trên phần thu nhập từ người xem ở Mỹ, và số tiền về Việt Nam vẫn phải xét thuế ở Việt Nam. Nhập số của kênh để xem từng khoản.
+    </p>
+
+    <div class="tool-layout">
+      <form class="card tool-form" data-form novalidate>
+        <div class="field-row">
+          <label for="usd"><span class="name">Doanh thu AdSense trung bình mỗi tháng</span><span class="note muted">trước thuế Mỹ</span></label>
+          <div class="money"><input id="usd" name="usd" data-kind="num" type="text" inputmode="decimal" autocomplete="off" value="1000" /><span aria-hidden="true">USD</span></div>
+        </div>
+        <div class="field-row">
+          <label for="my"><span class="name">Phần doanh thu từ người xem ở Mỹ</span><span class="note muted">xem trong YouTube Studio, mục Doanh thu theo địa lý</span></label>
+          <div class="money"><input id="my" name="my" data-kind="num" type="text" inputmode="decimal" autocomplete="off" value="20" /><span aria-hidden="true">%</span></div>
+        </div>
+        <fieldset class="q">
+          <legend style="font-size:16px">Bạn đã nộp thông tin thuế Mỹ trong AdSense chưa?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="info" value="1" checked /><span>Đã nộp</span></label>
+            <label class="choice"><input type="radio" name="info" value="0" /><span>Chưa nộp</span></label>
+          </div>
+        </fieldset>
+        <div class="field-row">
+          <label for="tyGia"><span class="name">Tỷ giá ngân hàng mua vào</span><span class="note muted">đồng cho 1 USD</span></label>
+          <div class="money"><input id="tyGia" name="tyGia" data-kind="money" type="text" inputmode="numeric" autocomplete="off" value="26.000" /><span aria-hidden="true">đ</span></div>
+        </div>
+        <div class="field-row">
+          <label for="khac"><span class="name">Thu nhập nội dung số khác cả năm</span><span class="note muted">tài trợ, TikTok, Facebook…</span></label>
+          <div class="money"><input id="khac" name="khac" data-kind="money" type="text" inputmode="numeric" autocomplete="off" placeholder="0" /><span aria-hidden="true">đ</span></div>
+        </div>
+        <div class="field-row">
+          <label for="phuThuoc"><span class="name">Số người phụ thuộc</span></label>
+          <select id="phuThuoc" name="phuThuoc" style="flex:1 1 240px">{[0, 1, 2, 3, 4].map((n) => <option value={String(n)}>{n} người</option>)}</select>
+        </div>
+      </form>
+
+      <aside class="tool-result" aria-label="Kết quả" aria-live="polite">
+        <div class="result-dark">
+          <div class="eyebrow">Cả năm 2026 (ước tính)</div>
+          <dl class="rows" style="margin:0">
+            <div><dt>Doanh thu AdSense</dt><dd data-out="gross"></dd></div>
+            <div><dt>Google giữ lại thuế Mỹ</dt><dd data-out="usTax"></dd></div>
+            <div><dt>Thực nhận</dt><dd data-out="netUsd"></dd></div>
+          </dl>
+          <div>
+            <div class="label">Quy ra đồng</div>
+            <div class="big" data-out="netVnd">0 đ</div>
+          </div>
+          <p class="alert" data-out="infoAlert" hidden>Chưa nộp thông tin thuế, Google có thể giữ tới 24% toàn bộ doanh thu. Nộp thông tin thì chỉ bị giữ trên phần từ người xem ở Mỹ: năm nay bạn có thể giữ lại thêm khoảng <strong data-out="save"></strong>.</p>
+          <div class="divider"></div>
+          <div class="eyebrow">Thuế ở Việt Nam</div>
+          <dl class="rows" style="margin:0">
+            <div><dt>Không đăng ký kinh doanh (như tiền lương)</dt><dd data-out="vnSalary"></dd></div>
+            <div><dt>Đăng ký kinh doanh (theo doanh thu)</dt><dd data-out="vnBiz"></dd></div>
+          </dl>
+          <p class="verdict" data-out="verdict"></p>
+          <ul class="assume">
+            <li>Mức Google giữ lại theo chính sách hiện hành của Google: tới 30% phần thu nhập từ người xem ở Mỹ nếu đã nộp thông tin thuế; tới 24% tổng doanh thu nếu chưa nộp. Con số thực tế xem trong báo cáo thanh toán AdSense.</li>
+            <li>Việt Nam và Mỹ chưa có hiệp định thuế đang có hiệu lực, nên công cụ giả định thuế Mỹ không được trừ vào thuế Việt Nam và tính thuế Việt Nam trên số tiền thực nhận.</li>
+            <li>Nội dung số tính theo tỷ lệ TNCN 5% khi đăng ký kinh doanh và vượt 1 tỷ; việc xếp nhóm chưa thống nhất.</li>
+          </ul>
+          <button type="button" class="btn btn-ghost-dark" data-copy>Sao chép đường dẫn kết quả</button>
+        </div>
+        <div class="card next">
+          <h3>Đọc thêm</h3>
+          <a class="btn btn-outline" href="/huong-dan/thue-youtube-google-khau-tru-thue-my"><span>Google trừ thuế Mỹ thế nào</span><span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" href="/cong-cu/freelancer-dang-ky-kinh-doanh"><span>Có nên đăng ký kinh doanh?</span><span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="prose" style="display:flex;flex-direction:column;gap:28px;padding-bottom:16px">
+      <section>
+        <h2>Cách công cụ tính</h2>
+        <ol>
+          <li>Doanh thu cả năm = doanh thu mỗi tháng × 12.</li>
+          <li>Thuế Mỹ: đã nộp thông tin thuế thì 30% × phần doanh thu từ người xem ở Mỹ; chưa nộp thì 24% × toàn bộ doanh thu.</li>
+          <li>Số tiền thực nhận quy ra đồng theo tỷ giá bạn nhập, cộng thêm thu nhập nội dung số khác.</li>
+          <li>Thuế Việt Nam tính theo hai cách: như tiền lương (biểu lũy tiến sau giảm trừ) và theo doanh thu khi đã đăng ký kinh doanh (ngưỡng 1 tỷ).</li>
+        </ol>
+      </section>
+      <section>
+        <h2 style="font-size:20px">Nguồn</h2>
+        <ul>{YOUTUBE_SOURCES.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.ten}</a></li>)}</ul>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { youtubeIncome } from '../../lib/youtube.js';
+  import { bindSimpleForm } from '../../lib/simple-form.js';
+  import { formatVnd } from '../../lib/tax-rules.js';
+  import { copyLink } from '../../lib/form-state.js';
+
+  const form = document.querySelector('[data-form]') as HTMLFormElement;
+  const out = (k: string) => document.querySelector(`[data-out="${k}"]`) as HTMLElement;
+  const usd = (n: number) => `${n.toLocaleString('vi-VN', { maximumFractionDigits: 0 })} USD`;
+
+  bindSimpleForm(form, (v) => {
+    const r = youtubeIncome({
+      monthlyUsd: v.usd, usShare: v.my / 100, taxInfo: v.info !== '0', rate: v.tyGia,
+      dependents: Number(v.phuThuoc), otherIncome: v.khac,
+    });
+    out('gross').textContent = usd(r.grossUsd);
+    out('usTax').textContent = usd(r.usTaxUsd);
+    out('netUsd').textContent = usd(r.netUsd);
+    out('netVnd').textContent = formatVnd(r.netVnd);
+    const save = (r.usTaxIfNoInfo - r.usTaxIfInfo) * (v.tyGia || 0);
+    out('infoAlert').hidden = v.info !== '0' || save <= 0;
+    out('save').textContent = formatVnd(save);
+    out('vnSalary').textContent = formatVnd(r.vn.salary.tax);
+    out('vnBiz').textContent = r.vn.business.tax === null ? 'Trên 3 tỷ: theo thu nhập' : formatVnd(r.vn.business.tax);
+    const d = r.vn.diff;
+    out('verdict').textContent = !r.netVnd
+      ? 'Nhập doanh thu để xem kết quả.'
+      : d === null
+        ? 'Thu nhập trên 3 tỷ: nên nhờ kế toán tính theo thu nhập (doanh thu trừ chi phí).'
+        : d > 0
+          ? `Đăng ký kinh doanh giúp bạn nộp ít hơn khoảng ${formatVnd(d)} mỗi năm.`
+          : d < 0 ? `Tính như tiền lương nộp ít hơn khoảng ${formatVnd(-d)} mỗi năm.` : 'Với mức này, cả hai cách đều không phải nộp thuế ở Việt Nam.';
+  });
+  document.querySelector('[data-copy]')?.addEventListener('click', (e) => copyLink(e.currentTarget as HTMLElement));
+</script>

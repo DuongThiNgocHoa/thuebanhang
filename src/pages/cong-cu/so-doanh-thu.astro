@@ -1,0 +1,335 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CATEGORIES } from '../../lib/tax-rules.js';
+import { ROLES } from '../../lib/import-sales.js';
+
+const sources = [
+  { ten: 'Hướng dẫn ghi sổ kế toán hộ kinh doanh theo Thông tư 152/2025 – Sapo', url: 'https://www.sapo.vn/blog/huong-dan-ghi-so-ke-toan-cho-ho-kinh-doanh-theo-thong-tu-152' },
+  { ten: 'Mẫu S1a-HKD và S2a-HKD theo Thông tư 152/2025 – Thư Viện Pháp Luật', url: 'https://thuvienphapluat.vn/phap-luat-nha-dat/mau-excel-mau-so-s2a-hkd-so-doanh-thu-ban-hang-danh-cho-ho-kinh-doanh-ca-nhan-kinh-doanh-theo-thong-13929.html' },
+  { ten: 'Xuất doanh thu Shopee để nộp thuế', url: 'https://nuu.edu.vn/xuat-doanh-thu-shopee-nop-thue/' },
+  { ten: 'Settled Transactions – TikTok Shop Seller University (Việt Nam)', url: 'https://seller-vn.tiktok.com/university/essay?knowledge_id=2824323762210561&lang=en' },
+];
+---
+<Base
+  title="Lập sổ doanh thu S1a, S2a từ file Shopee, TikTok Shop – Công cụ miễn phí | thuebanhang.vn"
+  description="Kéo file báo cáo doanh thu từ Shopee, TikTok Shop, Lazada vào trình duyệt: tự cộng doanh thu theo tháng, quý, số thuế sàn đã trừ và xuất sổ S1a-HKD, S2a-HKD ra Excel. File không rời máy bạn."
+  active="cong-cu"
+>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="/">Trang chủ</a> / Công cụ / Lập sổ doanh thu từ file sàn</div>
+    <h1>Lập sổ doanh thu từ file của sàn</h1>
+    <p class="lead">
+      Tải báo cáo doanh thu từ Shopee, TikTok Shop hoặc Lazada, rồi chọn file ở đây. Công cụ cộng doanh thu theo tháng, quý, số thuế sàn đã trừ,
+      và xuất sổ S1a-HKD hoặc S2a-HKD theo Thông tư 152/2025.
+    </p>
+    <p class="pill" style="margin-top:16px">File được đọc ngay trên máy bạn, không tải lên đâu cả</p>
+
+    <section class="card" style="margin:24px 0;display:flex;flex-direction:column;gap:16px">
+      <h2 style="font-size:20px;margin:0">1. Chọn file báo cáo</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <label class="btn btn-primary" style="cursor:pointer">
+          Chọn file (.xlsx, .csv)
+          <input type="file" accept=".xlsx,.csv" multiple data-file style="position:absolute;width:1px;height:1px;opacity:0" />
+        </label>
+        <button type="button" class="btn btn-outline" data-demo>Dùng dữ liệu mẫu</button>
+        <span class="muted" data-out="fileMsg" aria-live="polite">Có thể chọn nhiều file, mỗi sàn một file.</span>
+      </div>
+      <p class="muted" style="margin:0">Chỉ đọc được file .xlsx và .csv. File .xls cũ: mở bằng Excel rồi lưu lại thành .xlsx.</p>
+    </section>
+
+    <section data-out="filesSection" hidden style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between">
+        <h2 style="font-size:20px;margin:0">2. Kiểm tra cột công cụ đã nhận</h2>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:600">Năm
+          <select data-year style="width:auto"><option value="2026">2026</option><option value="2025">2025</option><option value="">Tất cả</option></select>
+        </label>
+      </div>
+      <p class="muted" style="margin:0">Tên cột của mỗi sàn có thể khác hoặc thay đổi theo thời gian. Nếu công cụ nhận sai, hãy chọn lại cột đúng.</p>
+      <div data-out="files" style="display:flex;flex-direction:column;gap:16px"></div>
+    </section>
+
+    <section data-out="resultSection" hidden style="padding:28px 0 8px;display:flex;flex-direction:column;gap:20px">
+      <h2 style="font-size:20px;margin:0">3. Kết quả</h2>
+      <div class="result-dark">
+        <div style="display:flex;flex-wrap:wrap;gap:20px 48px">
+          <div><div class="label">Tổng doanh thu</div><div class="big" data-out="tRev"></div></div>
+          <div><div class="label">Sàn đã trừ thuế GTGT</div><div class="big" style="font-size:24px" data-out="tVat"></div></div>
+          <div><div class="label">Sàn đã trừ thuế TNCN</div><div class="big" style="font-size:24px" data-out="tPit"></div></div>
+          <div><div class="label">Số đơn</div><div class="big" style="font-size:24px" data-out="tOrders"></div></div>
+        </div>
+        <p class="verdict" data-out="verdict" style="margin:0"></p>
+        <p class="assume" data-out="taxNote" style="padding:0;margin:0"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn btn-ghost-dark" data-out="toRefund" href="/cong-cu/hoan-thue-san">Mở công cụ hoàn thuế với số này →</a>
+          <a class="btn btn-ghost-dark" data-out="toTracker" href="/cong-cu/theo-doi-nguong-1-ty">Xem dự báo vượt 1 tỷ →</a>
+        </div>
+      </div>
+
+      <div class="card" style="overflow-x:auto;padding:0">
+        <table class="data-table">
+          <caption class="sr-only">Doanh thu và thuế sàn đã trừ theo tháng</caption>
+          <thead><tr><th scope="col">Tháng</th><th scope="col">Số đơn</th><th scope="col">Doanh thu</th><th scope="col">GTGT sàn đã trừ</th><th scope="col">TNCN sàn đã trừ</th></tr></thead>
+          <tbody data-out="months"></tbody>
+          <tfoot data-out="quarters"></tfoot>
+        </table>
+      </div>
+
+      <form class="card" data-ledger-form novalidate style="display:flex;flex-direction:column;gap:16px">
+        <h2 style="font-size:20px;margin:0">4. Tải sổ doanh thu (Excel)</h2>
+        <p class="muted" style="margin:0" data-out="ledgerHint"></p>
+        <fieldset class="q">
+          <legend style="font-size:16px">Mẫu sổ</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="kind" value="S1a" /><span>S1a-HKD: từ 1 tỷ trở xuống</span></label>
+            <label class="choice"><input type="radio" name="kind" value="S2a" /><span>S2a-HKD: trên 1 tỷ, thuế theo tỷ lệ</span></label>
+          </div>
+        </fieldset>
+        <div class="q-grid" style="gap:16px 24px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-weight:600">Tên hộ, cá nhân kinh doanh <input class="text-input" name="ten" autocomplete="off" placeholder="Không bắt buộc" /></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-weight:600">Địa chỉ <input class="text-input" name="diaChi" autocomplete="off" placeholder="Không bắt buộc" /></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-weight:600">Mã số thuế <input class="text-input" name="mst" autocomplete="off" inputmode="numeric" placeholder="Không bắt buộc" /></label>
+        </div>
+        <div data-s2a-only style="display:flex;flex-direction:column;gap:12px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-weight:600">Nhóm ngành (dùng cho tỷ lệ thuế trong sổ S2a)
+            <select name="nganh">{Object.entries(CATEGORIES).map(([id, c]) => <option value={id}>{c.nhan}</option>)}</select>
+          </label>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer">
+            <input type="checkbox" name="giam" style="width:20px;height:20px;margin-top:2px;flex:none" />
+            <span>Áp dụng giảm 20% thuế GTGT theo Nghị định 174/2025 (đến hết 31/12/2026)</span>
+          </label>
+        </div>
+        <p class="muted" style="margin:0">Thông tin bạn nhập chỉ dùng để điền vào file Excel trên máy bạn, không được lưu hay gửi đi.</p>
+        <div><button type="submit" class="btn btn-primary">Tải sổ Excel</button></div>
+      </form>
+    </section>
+
+    <div class="prose" style="display:flex;flex-direction:column;gap:28px;padding:28px 0 16px">
+      <section>
+        <h2>Lấy file báo cáo ở đâu?</h2>
+        <p><strong>Shopee:</strong> Kênh Người bán → Tài chính → Doanh thu → tab Chi tiết, chọn "Đã thanh toán" và khoảng thời gian → Xuất, rồi tải file vừa xuất. Báo cáo cũ hơn nằm ở mục "Báo cáo của tôi".</p>
+        <p><strong>TikTok Shop:</strong> Seller Center → Tài chính → Giao dịch đã quyết toán (hoặc Sao kê) → Xuất, chọn khoảng thời gian, rồi tải file trong lịch sử xuất.</p>
+        <p>Giao diện của sàn có thể thay đổi; nếu không thấy đúng tên mục, hãy tìm mục báo cáo doanh thu hoặc tài chính trong Kênh Người bán.</p>
+      </section>
+      <section>
+        <h2>Công cụ tính thế nào?</h2>
+        <ol>
+          <li>Tìm hàng tiêu đề và đoán cột: mã đơn, ngày, doanh thu, thuế GTGT và TNCN sàn đã trừ, trạng thái. Bạn có thể chọn lại.</li>
+          <li>Bỏ đơn có trạng thái hủy, trả hàng, hoàn tiền (có thể tắt).</li>
+          <li>File liệt kê mỗi sản phẩm một dòng thì thuế của một đơn chỉ được tính một lần theo mã đơn.</li>
+          <li>Cộng doanh thu theo ngày, mỗi ngày mỗi sàn ghi một dòng trong sổ (cách ghi theo định kỳ được Thông tư 152/2025 cho phép).</li>
+        </ol>
+        <p>Doanh thu để tính thuế là tiền hàng người mua trả sau giảm giá của shop, chưa trừ phí sàn. Hãy chọn đúng cột này; đừng chọn cột "số tiền về ví" hay "tổng tiền quyết toán".</p>
+      </section>
+      <section>
+        <h2 style="font-size:20px">Nguồn</h2>
+        <ul>{sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.ten}</a></li>)}</ul>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import readExcelFile from 'read-excel-file/browser';
+  import writeExcelFile from 'write-excel-file/browser';
+  import { ROLES, detectHeaderRow, detectColumns, aggregate, summarize, parseCsv } from '../../lib/import-sales.js';
+  import { buildLedger, suggestLedger } from '../../lib/ledger.js';
+  import { formatVnd, THRESHOLD } from '../../lib/tax-rules.js';
+  import { makeDemoFiles } from '../../lib/demo-sales.js';
+
+  type Sheet = { sheet: string; data: any[][] };
+  type Src = { name: string; sheets: Sheet[]; sheetIdx: number; headerRow: number; cols: Record<string, number>; channel: string; excludeStatus: boolean; result?: ReturnType<typeof aggregate> };
+
+  const CHANNELS = ['Shopee', 'TikTok Shop', 'Lazada', 'Kênh khác'];
+  const files: Src[] = [];
+  const out = (k: string) => document.querySelector(`[data-out="${k}"]`) as HTMLElement;
+  const yearSel = document.querySelector('[data-year]') as HTMLSelectElement;
+  const ledgerForm = document.querySelector('[data-ledger-form]') as HTMLFormElement;
+  let lastSummary: ReturnType<typeof summarize> | null = null;
+
+  const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, any> = {}, ...children: (Node | string)[]) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === 'style') e.setAttribute('style', v);
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+      else (e as any)[k] = v;
+    }
+    e.append(...children);
+    return e;
+  };
+
+  function guessChannel(name: string, headers: any[]) {
+    const n = name.toLowerCase();
+    if (n.includes('tiktok')) return 'TikTok Shop';
+    if (n.includes('lazada')) return 'Lazada';
+    if (n.includes('shopee') || n.includes('order.all') || n.includes('income')) return 'Shopee';
+    return headers.some((h) => typeof h === 'string' && /settlement|statement/i.test(h)) ? 'TikTok Shop' : 'Shopee';
+  }
+
+  function prepare(name: string, sheets: Sheet[]): Src {
+    // Chọn sheet có hàng tiêu đề nhận diện được và nhiều dòng nhất.
+    let sheetIdx = 0, headerRow = -1, bestRows = -1;
+    sheets.forEach((s, i) => {
+      const h = detectHeaderRow(s.data);
+      if (h >= 0 && s.data.length > bestRows) { sheetIdx = i; headerRow = h; bestRows = s.data.length; }
+    });
+    const headers = headerRow >= 0 ? sheets[sheetIdx].data[headerRow] : sheets[sheetIdx]?.data[0] ?? [];
+    const cols = headerRow >= 0 ? detectColumns(headers) : Object.fromEntries(Object.keys(ROLES).map((r) => [r, -1]));
+    return { name, sheets, sheetIdx, headerRow: Math.max(headerRow, 0), cols, channel: guessChannel(name, headers), excludeStatus: true };
+  }
+
+  async function readFile(f: File): Promise<Sheet[]> {
+    if (f.name.toLowerCase().endsWith('.csv')) return [{ sheet: 'CSV', data: parseCsv(await f.text()) }];
+    return (await readExcelFile(f)) as Sheet[];
+  }
+
+  document.querySelector('[data-file]')?.addEventListener('change', async (e) => {
+    const input = e.currentTarget as HTMLInputElement;
+    const list = Array.from(input.files ?? []);
+    const errors: string[] = [];
+    for (const f of list) {
+      try { files.push(prepare(f.name, await readFile(f))); }
+      catch { errors.push(f.name); }
+    }
+    input.value = '';
+    out('fileMsg').textContent = errors.length ? `Không đọc được: ${errors.join(', ')}. Hãy lưu lại thành .xlsx rồi thử lại.` : `Đã đọc ${files.length} file.`;
+    render();
+  });
+
+  document.querySelector('[data-demo]')?.addEventListener('click', () => {
+    files.length = 0;
+    for (const d of makeDemoFiles()) files.push(prepare(d.name, [{ sheet: d.sheet, data: d.data }]));
+    out('fileMsg').textContent = 'Đang dùng dữ liệu mẫu: một shop giả định bán trên Shopee và TikTok Shop.';
+    render();
+  });
+
+  function fileCard(src: Src, i: number) {
+    const sheet = src.sheets[src.sheetIdx];
+    const headers = (sheet?.data[src.headerRow] ?? []).map((h: any, idx: number) => (h === null || h === undefined || h === '' ? `Cột ${idx + 1}` : String(h)));
+    const roleSelect = (role: string) => {
+      const def = (ROLES as any)[role];
+      const s = el('select', { onchange: (e: Event) => { src.cols[role] = Number((e.target as HTMLSelectElement).value); render(); } },
+        el('option', { value: '-1' }, '— Không có —'),
+        ...headers.map((h: string, idx: number) => el('option', { value: String(idx), selected: src.cols[role] === idx }, h)));
+      return el('label', { style: 'display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;min-width:0' },
+        `${def.nhan}${def.batBuoc ? ' *' : ''}`, s);
+    };
+    const r = src.result;
+    const missing = src.cols.date < 0 || src.cols.revenue < 0;
+    const stat = missing
+      ? 'Chưa đủ cột: cần chọn cột ngày và cột doanh thu.'
+      : r ? `Dùng ${r.stats.used} dòng${r.stats.skippedStatus ? `, bỏ ${r.stats.skippedStatus} dòng hủy/trả hàng` : ''}${r.stats.skippedDate ? `, bỏ ${r.stats.skippedDate} dòng không có ngày` : ''}${r.stats.skippedYear ? `, ${r.stats.skippedYear} dòng ngoài năm đã chọn` : ''}${r.minDate ? `. Từ ${r.minDate.split('-').reverse().join('/')} đến ${r.maxDate!.split('-').reverse().join('/')}` : ''}.` : '';
+
+    return el('article', { className: 'card', style: 'display:flex;flex-direction:column;gap:14px' },
+      el('div', { style: 'display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between' },
+        el('h3', { style: 'margin:0;font-size:17px;overflow-wrap:anywhere' }, src.name),
+        el('button', { type: 'button', className: 'btn btn-outline', style: 'min-height:40px;font-size:14px', onclick: () => { files.splice(i, 1); render(); } }, 'Bỏ file này')),
+      el('div', { className: 'map-grid' },
+        el('label', { style: 'display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px' }, 'Sàn',
+          el('select', { onchange: (e: Event) => { src.channel = (e.target as HTMLSelectElement).value; render(); } },
+            ...CHANNELS.map((c) => el('option', { value: c, selected: c === src.channel }, c)))),
+        ...(src.sheets.length > 1 ? [el('label', { style: 'display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px' }, 'Sheet',
+          el('select', { onchange: (e: Event) => {
+            src.sheetIdx = Number((e.target as HTMLSelectElement).value);
+            const d = src.sheets[src.sheetIdx].data; const h = detectHeaderRow(d);
+            src.headerRow = Math.max(h, 0); src.cols = h >= 0 ? detectColumns(d[h]) : Object.fromEntries(Object.keys(ROLES).map((r) => [r, -1])); render();
+          } }, ...src.sheets.map((s, k) => el('option', { value: String(k), selected: k === src.sheetIdx }, s.sheet))))] : []),
+        ...Object.keys(ROLES).map(roleSelect)),
+      el('label', { style: 'display:flex;gap:10px;align-items:center;font-size:15px;cursor:pointer' },
+        el('input', { type: 'checkbox', checked: src.excludeStatus, style: 'width:20px;height:20px', onchange: (e: Event) => { src.excludeStatus = (e.target as HTMLInputElement).checked; render(); } }),
+        'Bỏ các đơn hủy, trả hàng, hoàn tiền'),
+      el('p', { className: 'muted', style: `margin:0;${missing ? 'color:var(--warn);font-weight:600' : ''}` }, stat));
+  }
+
+  function render() {
+    out('filesSection').hidden = files.length === 0;
+    const year = yearSel.value ? Number(yearSel.value) : null;
+    for (const f of files) {
+      f.result = f.cols.date >= 0 && f.cols.revenue >= 0
+        ? aggregate(f.sheets[f.sheetIdx].data, f.headerRow, f.cols, { excludeStatus: f.excludeStatus, year })
+        : undefined;
+    }
+    out('files').replaceChildren(...files.map(fileCard));
+
+    const ready = files.filter((f) => f.result && f.result.days.length);
+    out('resultSection').hidden = ready.length === 0;
+    if (!ready.length) { lastSummary = null; return; }
+    const s = summarize(ready.map((f) => ({ channel: f.channel, days: f.result!.days })));
+    lastSummary = s;
+    const withTax = ready.filter((f) => f.cols.vat >= 0 || f.cols.pit >= 0);
+    const hasTax = withTax.length > 0;
+    const allTax = withTax.length === ready.length;
+    out('tRev').textContent = formatVnd(s.total.revenue);
+    out('tVat').textContent = hasTax ? formatVnd(s.total.vat) : '—';
+    out('tPit').textContent = hasTax ? formatVnd(s.total.pit) : '—';
+    out('tOrders').textContent = s.total.orders.toLocaleString('vi-VN');
+    out('taxNote').textContent = !hasTax
+      ? 'File không có cột thuế sàn đã trừ. Bạn có thể nhập số trên chứng từ khấu trừ ở công cụ hoàn thuế.'
+      : allTax
+        ? 'Số thuế lấy từ các cột thuế trong file. Hãy đối chiếu với chứng từ khấu trừ thuế của sàn.'
+        : `Số thuế chỉ lấy từ file có cột thuế (${withTax.map((f) => f.channel).join(', ')}). File ${ready.filter((f) => !withTax.includes(f)).map((f) => f.channel).join(', ')} không có cột thuế nên chưa được tính; xem chứng từ khấu trừ của sàn đó.`;
+    const partial = !yearSel.value ? ' (nhiều năm cộng lại)' : '';
+    out('verdict').textContent = s.total.revenue <= THRESHOLD
+      ? `Doanh thu trong file${partial} từ 1 tỷ trở xuống. Nếu đây là toàn bộ doanh thu cả năm, bạn không phải nộp thuế GTGT, TNCN; số sàn đã trừ có thể đề nghị hoàn.`
+      : `Doanh thu trong file${partial} vượt 1 tỷ: bạn có nghĩa vụ thuế, phải dùng hóa đơn điện tử và ghi sổ S2a-HKD (nếu tính thuế theo tỷ lệ).`;
+
+    // Link sang công cụ hoàn thuế: doanh thu theo kênh + số sàn đã trừ.
+    const q = new URLSearchParams();
+    const key: Record<string, string> = { 'Shopee': 'shopee', 'TikTok Shop': 'tiktok', 'Lazada': 'lazada', 'Kênh khác': 'social' };
+    const per: Record<string, number> = {};
+    for (const f of ready) { const k = key[f.channel]; per[k] = (per[k] ?? 0) + f.result!.days.reduce((a, d) => a + d.revenue, 0); }
+    for (const [k, v] of Object.entries(per)) q.set(k, String(Math.round(v)));
+    // Chỉ chuyển số thuế thực tế khi mọi file đều có cột thuế; nếu thiếu, để công cụ hoàn thuế tự ước tính.
+    if (allTax && s.total.vat + s.total.pit > 0) q.set('datru', String(s.total.vat + s.total.pit));
+    (out('toRefund') as HTMLAnchorElement).href = `/cong-cu/hoan-thue-san?${q}`;
+    const t = new URLSearchParams();
+    for (const m of s.months) if (m.month.startsWith(String(year ?? 2026))) t.set(`t${Number(m.month.slice(5, 7))}`, String(m.revenue));
+    (out('toTracker') as HTMLAnchorElement).href = `/cong-cu/theo-doi-nguong-1-ty?${t}`;
+
+    const cell = (v: string, attrs: Record<string, any> = {}) => el('td', attrs, v);
+    const money = (v: number) => (hasTax || v ? formatVnd(v) : '—');
+    out('months').replaceChildren(...s.months.map((m) => el('tr', {},
+      el('th', { scope: 'row' }, `${m.month.slice(5, 7)}/${m.month.slice(0, 4)}`), cell(m.orders.toLocaleString('vi-VN')),
+      cell(formatVnd(m.revenue)), cell(money(m.vat)), cell(money(m.pit)))));
+    out('quarters').replaceChildren(
+      ...s.quarters.map((qq) => el('tr', {}, el('th', { scope: 'row' }, `Quý ${qq.quarter.slice(-1)}/${qq.quarter.slice(0, 4)}`),
+        cell(qq.orders.toLocaleString('vi-VN')), cell(formatVnd(qq.revenue)), cell(money(qq.vat)), cell(money(qq.pit)))),
+      el('tr', { className: 'total' }, el('th', { scope: 'row' }, 'Tổng cộng'), cell(s.total.orders.toLocaleString('vi-VN')),
+        cell(formatVnd(s.total.revenue)), cell(money(s.total.vat)), cell(money(s.total.pit))));
+
+    const suggested = suggestLedger(s.total.revenue);
+    const kindInput = ledgerForm.querySelector<HTMLInputElement>(`input[name="kind"][value="${suggested}"]`)!;
+    if (!ledgerForm.querySelector('input[name="kind"]:checked') || ledgerForm.dataset.auto !== '0') kindInput.checked = true;
+    out('ledgerHint').textContent = `Gợi ý: sổ ${suggested}-HKD vì tổng doanh thu ${s.total.revenue > THRESHOLD ? 'trên' : 'từ'} 1 tỷ${s.total.revenue > THRESHOLD ? '' : ' trở xuống'}.`;
+    toggleS2a();
+  }
+
+  function toggleS2a() {
+    const kind = (ledgerForm.querySelector('input[name="kind"]:checked') as HTMLInputElement | null)?.value;
+    (ledgerForm.querySelector('[data-s2a-only]') as HTMLElement).hidden = kind !== 'S2a';
+  }
+  ledgerForm.addEventListener('change', (e) => {
+    if ((e.target as HTMLInputElement).name === 'kind') ledgerForm.dataset.auto = '0';
+    toggleS2a();
+  });
+  yearSel.addEventListener('change', render);
+
+  ledgerForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!lastSummary) return;
+    const fd = new FormData(ledgerForm);
+    const kind = (fd.get('kind') as 'S1a' | 'S2a') ?? 'S1a';
+    const ready = files.filter((f) => f.result && f.result.days.length);
+    const allDays = ready.flatMap((f) => f.result!.days.map((d) => d.date)).sort();
+    const year = yearSel.value;
+    const from = year ? `${year}-01-01` : allDays[0];
+    const to = year ? `${year}-12-31` : allDays[allDays.length - 1];
+    const { sheetData, columns } = buildLedger({
+      kind, from, to,
+      sources: ready.map((f) => ({ channel: f.channel, days: f.result!.days })),
+      info: { ten: String(fd.get('ten') ?? ''), diaChi: String(fd.get('diaChi') ?? ''), mst: String(fd.get('mst') ?? '') },
+      category: String(fd.get('nganh') ?? 'hang_hoa'),
+      vatReduction: fd.get('giam') === 'on',
+    });
+    await writeExcelFile(sheetData as any, { columns, sheet: kind } as any).toFile(`so-doanh-thu-${kind}-${year || 'tat-ca'}.xlsx`);
+  });
+</script>

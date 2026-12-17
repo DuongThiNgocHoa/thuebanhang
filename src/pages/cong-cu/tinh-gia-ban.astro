@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import CostForm from '../../components/CostForm.astro';
+---
+<Base
+  title="Tính giá bán Shopee, TikTok Shop để có lãi sau phí sàn 2026 | thuebanhang.vn"
+  description="Muốn lãi 30.000 đ hoặc 20% mỗi đơn thì phải bán giá bao nhiêu? Tính ngược từ giá vốn, phí sàn, quảng cáo và thuế sàn khấu trừ."
+  active="cong-cu"
+>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="/">Trang chủ</a> / Công cụ / Tính giá bán</div>
+    <h1>Phải bán giá bao nhiêu để có lãi?</h1>
+    <p class="lead">
+      Nhập giá vốn, phí sàn và mức lãi bạn muốn. Công cụ tính ngược ra giá bán cần đặt, đã gồm phí sàn, quảng cáo và thuế sàn khấu trừ.
+    </p>
+    <div class="tool-layout">
+      <CostForm mode="price" />
+      <aside class="tool-result" aria-label="Kết quả" aria-live="polite">
+        <div class="result-dark">
+          <div class="eyebrow">Giá bán đề xuất</div>
+          <div>
+            <div class="big" data-out="price">0 đ</div>
+            <div class="label" data-out="rounded"></div>
+          </div>
+          <dl class="rows" style="margin:0">
+            <div><dt>Lãi mỗi đơn tại giá này</dt><dd data-out="profit"></dd></div>
+            <div><dt>Phí sàn + quảng cáo</dt><dd data-out="fees"></dd></div>
+            <div><dt>Thuế sàn khấu trừ</dt><dd data-out="tax"></dd></div>
+            <div><dt>Giá hòa vốn</dt><dd data-out="breakEven"></dd></div>
+          </dl>
+          <p class="verdict" data-out="verdict"></p>
+          <button type="button" class="btn btn-ghost-dark" data-copy>Sao chép đường dẫn kết quả</button>
+        </div>
+        <div class="card next">
+          <h3>Công cụ liên quan</h3>
+          <a class="btn btn-outline" data-profit-link href="/cong-cu/lai-thuc-moi-don"><span>Xem chi tiết lãi tại giá này</span><span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+    </div>
+    <div class="prose" style="padding-bottom:16px">
+      <h2>Công thức</h2>
+      <p>
+        Giá bán = (giá vốn + đóng gói + vận chuyển + phí cố định mỗi đơn + lãi mong muốn theo đồng) ÷ (1 − tổng % phí sàn − % quảng cáo − % thuế khấu trừ − % lãi mong muốn).
+      </p>
+      <p>
+        Vì phần lớn phí sàn tính theo % trên giá bán, mỗi lần bạn tăng giá thì phí cũng tăng theo. Đó là lý do không thể lấy giá vốn cộng lãi rồi cộng phí là xong.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { priceForTarget, profitPerOrder } from '../../lib/profit.js';
+  import { formatVnd } from '../../lib/tax-rules.js';
+  import { bindCostForm } from '../../lib/cost-form.js';
+  import { copyLink } from '../../lib/form-state.js';
+
+  const form = document.querySelector('[data-cost-form]') as HTMLFormElement;
+  const out = (k: string) => document.querySelector(`[data-out="${k}"]`) as HTMLElement;
+
+  bindCostForm(form, (s: any) => {
+    const p = priceForTarget(s);
+    const link = document.querySelector('[data-profit-link]') as HTMLAnchorElement;
+    if (p.price === null) {
+      for (const k of ['price', 'profit', 'fees', 'tax', 'breakEven']) out(k).textContent = '—';
+      out('rounded').textContent = '';
+      out('verdict').textContent = p.reason;
+      return;
+    }
+    const at = profitPerOrder({ ...s, price: p.roundedUp });
+    out('price').textContent = formatVnd(p.price);
+    out('rounded').textContent = `Làm tròn lên: ${formatVnd(p.roundedUp)}`;
+    out('profit').textContent = formatVnd(at.profit);
+    out('fees').textContent = formatVnd(at.platformFees + at.lines.ads);
+    out('tax').textContent = formatVnd(at.lines.tax);
+    out('breakEven').textContent = formatVnd(at.breakEvenPrice);
+    out('verdict').textContent =
+      p.variableRate > 0.3
+        ? 'Phí và thuế chiếm hơn 30% giá bán: hãy kiểm tra lại các chương trình phí dịch vụ đang tham gia.'
+        : 'Giá trên đã gồm phí sàn, quảng cáo và thuế sàn khấu trừ theo số bạn nhập.';
+    const q = new URLSearchParams(location.search);
+    q.delete('targetAmount');
+    q.delete('targetPercent');
+    q.set('price', String(p.roundedUp));
+    link.href = `/cong-cu/lai-thuc-moi-don?${q}`;
+  });
+  document.querySelector('[data-copy]')?.addEventListener('click', (e) => copyLink(e.currentTarget as HTMLElement));
+</script>

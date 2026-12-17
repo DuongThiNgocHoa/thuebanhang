@@ -1,0 +1,99 @@
+---
+import { CATEGORIES } from '../lib/tax-rules.js';
+import { FEE_HINTS, FEE_SOURCE } from '../lib/profit.js';
+
+interface Props { mode: 'profit' | 'price' }
+const { mode } = Astro.props;
+
+const money = (name: string, label: string, note: string, value = 0) => ({ name, label, note, value, kind: 'money' });
+const pct = (name: string, label: string, note: string, value = 0) => ({ name, label, note, value, kind: 'pct' });
+
+const orderFields = [
+  ...(mode === 'profit' ? [money('price', 'Giá bán', 'Số tiền người mua trả cho sản phẩm', 200000)] : []),
+  money('cost', 'Giá vốn', 'Giá nhập hoặc chi phí làm ra 1 sản phẩm', 100000),
+  money('packaging', 'Đóng gói', 'Hộp, túi, băng keo… cho 1 đơn'),
+  money('shipping', 'Vận chuyển bạn chịu', 'Phần phí ship người bán trả (nếu có)'),
+];
+const feeFields = [
+  pct('commission', 'Phí cố định / hoa hồng (%)', 'Theo ngành hàng, xem trong Kênh Người bán', 16.1),
+  pct('payment', 'Phí thanh toán / xử lý giao dịch (%)', 'Tùy phương thức thanh toán'),
+  pct('service', 'Phí dịch vụ khác (%)', 'Chương trình freeship, voucher của sàn… nếu tham gia'),
+  pct('ads', 'Quảng cáo (%)', 'Chi phí quảng cáo tính trên doanh thu'),
+  money('perOrderFee', 'Phí cố định mỗi đơn (đồng)', 'Phí tính theo đơn, không theo %'),
+];
+const fmt = (f: { kind: string; value: number }) => (f.value ? (f.kind === 'money' ? f.value.toLocaleString('vi-VN') : String(f.value).replace('.', ',')) : '');
+const [sy, sm, sd] = FEE_SOURCE.ngay.split('-');
+---
+<form class="card tool-form" data-cost-form novalidate>
+  <div>
+    <h2 style="font-size:20px;margin-bottom:4px">1. Sản phẩm và chi phí mỗi đơn</h2>
+    <p class="muted" style="margin:0">Nhập cho 1 đơn hàng. Ô nào không có thì để trống.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    {orderFields.map((f) => (
+      <div class="field-row">
+        <label for={`f-${f.name}`}><span class="name">{f.label}</span><span class="note muted">{f.note}</span></label>
+        <div class="money"><input id={`f-${f.name}`} name={f.name} type="text" inputmode="numeric" autocomplete="off" placeholder="0" value={fmt(f)} data-kind="money" /><span aria-hidden="true">đ</span></div>
+      </div>
+    ))}
+  </div>
+  <div class="divider"></div>
+  <div>
+    <h2 style="font-size:20px;margin-bottom:4px">2. Phí sàn của bạn</h2>
+    <p class="muted" style="margin:0">Phí sàn thay đổi thường xuyên; hãy nhập đúng mức đang áp dụng cho gian hàng của bạn.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    {feeFields.map((f) => (
+      <div class="field-row">
+        <label for={`f-${f.name}`}><span class="name">{f.label}</span><span class="note muted">{f.note}</span></label>
+        <div class="money"><input id={`f-${f.name}`} name={f.name} type="text" inputmode="decimal" autocomplete="off" placeholder="0" value={fmt(f)} data-kind={f.kind} /><span aria-hidden="true">{f.kind === 'pct' ? '%' : 'đ'}</span></div>
+      </div>
+    ))}
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <span class="muted">Mức tham khảo (bấm để điền):</span>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      {FEE_HINTS.map((h) => (
+        <button type="button" class="btn btn-outline" style="min-height:44px;font-size:13px;font-weight:600;padding:0 14px;text-align:left" data-hint-field={h.field} data-hint-value={h.value}>{h.nhan}</button>
+      ))}
+    </div>
+    <p class="fineprint">Nguồn: <a href={FEE_SOURCE.url} rel="noopener" target="_blank">{FEE_SOURCE.ten}</a>, kiểm tra ngày {sd}/{sm}/{sy}.</p>
+  </div>
+  <div class="divider"></div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h2 style="font-size:20px;margin:0">3. Thuế sàn khấu trừ</h2>
+    <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px">
+      <input type="checkbox" name="includeTax" checked style="width:20px;height:20px;accent-color:var(--brand);margin-top:2px" />
+      <span>Tính cả thuế sàn khấu trừ trên mỗi đơn. Nếu doanh thu cả năm của bạn từ 1 tỷ trở xuống, khoản này có thể được hoàn sau.</span>
+    </label>
+    <label for="nganh" class="muted">Nhóm ngành</label>
+    <select id="nganh" name="category">
+      {Object.entries(CATEGORIES).map(([id, c]) => <option value={id}>{c.nhan}</option>)}
+    </select>
+  </div>
+  {mode === 'price' && (
+    <>
+      <div class="divider"></div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <h2 style="font-size:20px;margin:0">4. Lãi bạn muốn</h2>
+        <div class="field-row">
+          <label for="f-targetAmount"><span class="name">Lãi mỗi đơn (đồng)</span><span class="note muted">Ví dụ muốn lãi 30.000 đ mỗi đơn</span></label>
+          <div class="money"><input id="f-targetAmount" name="targetAmount" type="text" inputmode="numeric" placeholder="0" value="30.000" data-kind="money" /><span aria-hidden="true">đ</span></div>
+        </div>
+        <div class="field-row">
+          <label for="f-targetPercent"><span class="name">Hoặc lãi theo % giá bán</span><span class="note muted">Có thể dùng cùng lúc với lãi theo đồng</span></label>
+          <div class="money"><input id="f-targetPercent" name="targetPercent" type="text" inputmode="decimal" placeholder="0" data-kind="pct" /><span aria-hidden="true">%</span></div>
+        </div>
+      </div>
+    </>
+  )}
+  {mode === 'profit' && (
+    <>
+      <div class="divider"></div>
+      <div class="field-row">
+        <label for="f-orders"><span class="name">Số đơn mỗi tháng (tùy chọn)</span><span class="note muted">Để xem lãi cả tháng</span></label>
+        <div class="money"><input id="f-orders" name="orders" type="text" inputmode="numeric" placeholder="0" data-kind="money" /><span aria-hidden="true">đơn</span></div>
+      </div>
+    </>
+  )}
+</form>

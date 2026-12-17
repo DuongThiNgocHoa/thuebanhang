@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const posts = Object.values(import.meta.glob('./*.md', { eager: true })) as any[];
+posts.sort((a, b) => String(b.frontmatter.updated).localeCompare(String(a.frontmatter.updated)));
+---
+<Base
+  title="Hướng dẫn thuế cho người bán hàng online 2026 | thuebanhang.vn"
+  description="Giải đáp ngắn gọn, có ví dụ số về thuế bán hàng trên Shopee, TikTok Shop, Lazada năm 2026: ngưỡng 1 tỷ, hoàn thuế sàn đã khấu trừ, hóa đơn điện tử."
+  active="huong-dan"
+>
+  <div class="wrap" style="padding-bottom:24px">
+    <div class="breadcrumb"><a href="/">Trang chủ</a> / Hướng dẫn</div>
+    <h1>Hướng dẫn thuế cho người bán online</h1>
+    <p class="lead">Mỗi bài trả lời một câu hỏi cụ thể, có ví dụ bằng số và dẫn nguồn.</p>
+    <div class="grid-tools" style="margin-top:28px">
+      {posts.map((p) => (
+        <a class="tool-card" href={p.url}>
+          <h3 style="margin:0">{p.frontmatter.title}</h3>
+          <p>{p.frontmatter.description}</p>
+          <span class="go">Đọc →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>

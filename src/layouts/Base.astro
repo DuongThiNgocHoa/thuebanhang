@@ -1,0 +1,71 @@
+---
+import '../styles/global.css';
+import { RULES_VERSION } from '../lib/tax-rules.js';
+
+interface Props {
+  title: string;
+  description: string;
+  active?: 'cong-cu' | 'huong-dan' | null;
+}
+const { title, description, active = null } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const [y, m, d] = RULES_VERSION.split('-');
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="thuebanhang.vn" />
+    <meta property="og:image" content={new URL('/og-image.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0F5C45" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="/" aria-label="thuebanhang.vn – trang chủ">
+          <svg class="logo-mark" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0F5C45"></rect><path fill="#fff" d="M33.42 50.46Q29.48 50.46 27.19 49.24Q24.9 48.02 23.85 46.2Q22.81 44.37 22.52 42.48Q22.23 40.6 22.230 39.27V27.03H17.12V19.14H22.23V11.54H32.15V19.14H38.41V27.03H32.15V38.98Q32.15 40.72 33.1 41.73Q34.06 42.75 36.38 42.75Q37.37 42.75 38.12 42.6Q38.88 42.46 38.88 42.46V49.88Q38.88 49.88 37.22 50.17Q35.57 50.46 33.42 50.46Z"></path><circle cx="47" cy="46" r="4.6" fill="#F2B33D"></circle></svg>
+          <span><span class="w-thue">thue</span>banhang<span class="tld">.vn</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Điều hướng chính">
+          <a href="/#cong-cu" aria-current={active === 'cong-cu' ? 'page' : undefined}>Công cụ tính</a>
+          <a href="/huong-dan" aria-current={active === 'huong-dan' ? 'page' : undefined}>Hướng dẫn</a>
+          <a href="/#cap-nhat">Cập nhật luật</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Kết quả trên trang chỉ mang tính tham khảo, không thay thế tư vấn thuế. Quy tắc cập nhật ngày {d}/{m}/{y};
+          mỗi công cụ ghi rõ văn bản áp dụng. Một số liên kết là liên kết giới thiệu.
+        </p>
+        <nav aria-label="Chân trang">
+          <a href="/dieu-khoan">Điều khoản</a>
+          <a href="/quyen-rieng-tu">Quyền riêng tư</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+---
+import Base from '../../layouts/Base.astro';
+const months = Array.from({ length: 12 }, (_, k) => k + 1);
+const sources = [
+  { ten: 'Toàn văn Nghị định 141/2026/NĐ-CP', url: 'https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-so-141-2026-nd-cp-nang-nguong-doanh-thu-khong-phai-chiu-thue-len-1-ty-dong-119260504154326455.htm' },
+  { ten: 'Nghị định 141/2026: Nâng ngưỡng miễn thuế lên 1 tỷ – MISA eShop', url: 'https://www.misaeshop.vn/40801/nghi-dinh-141-2026-nd-cp-mien-thue-hkd-duoi-1-ty/' },
+];
+---
+<Base
+  title="Khi nào tôi vượt 1 tỷ? Theo dõi doanh thu và hạn hóa đơn điện tử 2026 | thuebanhang.vn"
+  description="Nhập doanh thu từng tháng mọi kênh, xem bạn đã dùng bao nhiêu trong ngưỡng 1 tỷ, dự báo tháng vượt ngưỡng và hạn đăng ký hóa đơn điện tử."
+  active="cong-cu"
+>
+  <div class="wrap">
+    <div class="breadcrumb"><a href="/">Trang chủ</a> / Công cụ / Theo dõi ngưỡng 1 tỷ</div>
+    <h1>Khi nào tôi vượt ngưỡng 1 tỷ?</h1>
+    <p class="lead">
+      Nhập doanh thu từng tháng của năm 2026 (cộng mọi kênh). Công cụ cho biết bạn còn cách ngưỡng bao xa, dự báo tháng vượt và hạn đăng ký hóa đơn điện tử.
+    </p>
+    <div class="tool-layout">
+      <form class="card tool-form" data-month-form novalidate>
+        <div>
+          <h2 style="font-size:20px;margin-bottom:4px">Doanh thu từng tháng năm 2026</h2>
+          <p class="muted" style="margin:0">Chỉ nhập các tháng đã qua; các tháng để trống sẽ được dự báo bằng trung bình các tháng đã nhập.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+          {months.map((m) => (
+            <label style="display:flex;flex-direction:column;gap:4px">
+              <span class="name" style="font-weight:600;font-size:14px">Tháng {m}</span>
+              <span class="money"><input name={`t${m}`} type="text" inputmode="numeric" autocomplete="off" placeholder="0" /><span aria-hidden="true">đ</span></span>
+            </label>
+          ))}
+        </div>
+      </form>
+      <aside class="tool-result" aria-label="Kết quả" aria-live="polite">
+        <div class="result-dark">
+          <div class="eyebrow">Tình trạng ngưỡng</div>
+          <div>
+            <div class="label">Doanh thu thực tế đã nhập</div>
+            <div class="big" data-out="actual">0 đ</div>
+          </div>
+          <div aria-hidden="true" style="height:10px;border-radius:999px;background:var(--dark-line);overflow:hidden">
+            <div data-out="bar" style="height:100%;width:0;background:var(--brand-soft)"></div>
+          </div>
+          <dl class="rows" style="margin:0">
+            <div><dt>Còn cách ngưỡng 1 tỷ</dt><dd data-out="remaining"></dd></div>
+            <div><dt>Trung bình mỗi tháng</dt><dd data-out="avg"></dd></div>
+            <div><dt>Dự báo cả năm</dt><dd data-out="projected"></dd></div>
+          </dl>
+          <div class="divider"></div>
+          <p class="verdict" data-out="verdict"></p>
+          <dl class="rows" style="margin:0" data-out="deadlines" hidden>
+            <div><dt>Hạn đăng ký nếu khai theo tháng</dt><dd data-out="dMonth"></dd></div>
+            <div><dt>Hạn đăng ký nếu khai theo quý</dt><dd data-out="dQuarter"></dd></div>
+          </dl>
+          <button type="button" class="btn btn-ghost-dark" data-copy>Sao chép đường dẫn kết quả</button>
+        </div>
+        <div class="card next">
+          <h3>Công cụ liên quan</h3>
+          <a class="btn btn-outline" href="/cong-cu/thue-ban-nhieu-san"><span>Tính thuế bán nhiều sàn</span><span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline" href="/huong-dan/hoa-don-dien-tu-doanh-thu-tren-1-ty"><span>Hóa đơn khi doanh thu trên 1 tỷ</span><span aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+    </div>
+    <div class="prose" style="padding-bottom:16px">
+      <h2>Quy định áp dụng</h2>
+      <p>
+        Theo Nghị định 141/2026, hộ, cá nhân kinh doanh có doanh thu năm trên 1 tỷ đồng phải dùng hóa đơn điện tử có mã của cơ quan thuế.
+        Người có doanh thu cộng dồn trong năm vượt 1 tỷ phải đăng ký dùng hóa đơn điện tử trong vòng 30 ngày kể từ ngày cuối cùng của kỳ tính
+        thuế mà doanh thu vượt ngưỡng. Công cụ tính hạn cho cả hai trường hợp khai theo tháng và theo quý; hãy dùng mốc đúng với kỳ khai của bạn.
+      </p>
+      <h2 style="font-size:20px">Nguồn</h2>
+      <ul>{sources.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.ten}</a></li>)}</ul>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { trackThreshold } from '../../lib/threshold.js';
+  import { formatVnd, parseVnd, THRESHOLD } from '../../lib/tax-rules.js';
+  import { copyLink } from '../../lib/form-state.js';
+
+  const form = document.querySelector('[data-month-form]') as HTMLFormElement;
+  const out = (k: string) => document.querySelector(`[data-out="${k}"]`) as HTMLElement;
+  const inputs = Array.from(form.querySelectorAll('input')) as HTMLInputElement[];
+
+  const p = new URLSearchParams(location.search);
+  inputs.forEach((el, k) => {
+    const n = parseVnd(p.get(`t${k + 1}`));
+    if (n) el.value = n.toLocaleString('vi-VN');
+    el.addEventListener('input', () => {
+      const v = parseVnd(el.value);
+      el.value = v ? v.toLocaleString('vi-VN') : '';
+    });
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+
+  function run() {
+    const values = inputs.map((el) => parseVnd(el.value));
+    let last = 0;
+    values.forEach((v, k) => { if (v) last = k + 1; });
+    const r = trackThreshold(values, 2026, Math.max(last, 1));
+
+    const q = new URLSearchParams();
+    values.forEach((v, k) => v && q.set(`t${k + 1}`, String(v)));
+    history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
+
+    out('actual').textContent = formatVnd(r.actualTotal);
+    out('bar').style.width = `${Math.min(100, (r.actualTotal / THRESHOLD) * 100)}%`;
+    out('remaining').textContent = formatVnd(r.remainingBeforeThreshold);
+    out('avg').textContent = last ? formatVnd(r.averagePerMonth) : '—';
+    out('projected').textContent = last ? formatVnd(r.projectedTotal) : '—';
+    out('deadlines').hidden = !r.deadlines;
+
+    if (!last) {
+      out('verdict').textContent = 'Nhập doanh thu các tháng đã qua để xem dự báo.';
+    } else if (!r.crossMonth) {
+      out('verdict').textContent = 'Với tốc độ hiện tại, bạn sẽ không vượt 1 tỷ trong năm 2026: không phải nộp thuế GTGT, TNCN và không bắt buộc dùng hóa đơn điện tử.';
+    } else {
+      out('verdict').textContent = r.crossIsProjected
+        ? `Dự báo bạn sẽ vượt 1 tỷ vào tháng ${r.crossMonth}/2026. Từ lúc đó bạn có nghĩa vụ thuế và phải đăng ký hóa đơn điện tử.`
+        : `Bạn đã vượt 1 tỷ trong tháng ${r.crossMonth}/2026. Bạn có nghĩa vụ thuế và phải đăng ký hóa đơn điện tử.`;
+      out('dMonth').textContent = r.deadlines!.theoThang;
+      out('dQuarter').textContent = `${r.deadlines!.theoQuy} (quý ${r.deadlines!.quy})`;
+    }
+  }
+  form.addEventListener('input', run);
+  run();
+  document.querySelector('[data-copy]')?.addEventListener('click', (e) => copyLink(e.currentTarget as HTMLElement));
+</script>

@@ -1,0 +1,174 @@
+---
+import Base from '../layouts/Base.astro';
+import { RULES_VERSION } from '../lib/tax-rules.js';
+const [y, m, d] = RULES_VERSION.split('-');
+const posts = (Object.values(import.meta.glob('./huong-dan/*.md', { eager: true })) as any[]).sort((a, b) =>
+  String(b.frontmatter.updated).localeCompare(String(a.frontmatter.updated)),
+);
+const check = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F5C45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>';
+---
+<Base
+  title="thuebanhang.vn – Bán hàng online nộp thuế bao nhiêu? Công cụ tính thuế 2026"
+  description="Công cụ miễn phí cho người bán Shopee, TikTok Shop, Lazada: biết ngay có phải nộp thuế không, sàn đã khấu trừ bao nhiêu và có được hoàn không theo quy định 2026."
+>
+  <section class="wrap" style="padding:56px 24px 40px;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+    <div style="flex:1 1 460px;min-width:0">
+      <span class="pill">Cập nhật ngưỡng 1 tỷ theo Nghị định 141/2026</span>
+      <h1>Bán hàng online,<br />bạn phải nộp thuế bao nhiêu?</h1>
+      <p class="lead">
+        Công cụ miễn phí cho người bán Shopee, TikTok Shop, Lazada. Nhập doanh thu, biết ngay sàn đã trừ bao nhiêu, còn phải nộp
+        hay được hoàn.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 20px;font-size:14px;color:var(--ink-2);margin-top:24px">
+        <span style="display:flex;align-items:center;gap:6px"><Fragment set:html={check} />Không cần đăng nhập</span>
+        <span style="display:flex;align-items:center;gap:6px"><Fragment set:html={check} />Số liệu không rời máy bạn</span>
+        <span style="display:flex;align-items:center;gap:6px"><Fragment set:html={check} />Ghi rõ căn cứ pháp lý</span>
+      </div>
+    </div>
+
+    <form class="card" style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px" data-quick novalidate>
+      <div>
+        <div class="eyebrow">Kiểm tra nhanh</div>
+        <h2 style="font-size:22px;margin:6px 0 0">Tôi có phải nộp thuế không?</h2>
+      </div>
+      <label for="tong" style="font-size:14px;font-weight:600">Tổng doanh thu năm 2026, mọi kênh cộng lại</label>
+      <div class="money" style="min-height:52px">
+        <input id="tong" type="text" inputmode="numeric" autocomplete="off" placeholder="Ví dụ 850.000.000" style="font-size:20px" />
+        <span aria-hidden="true">đ</span>
+      </div>
+      <p class="muted" style="margin:0" data-quick-out aria-live="polite">Gồm tiền bán trên sàn, mạng xã hội và cửa hàng.</p>
+      <a class="btn btn-primary" href="/cong-cu/hoan-thue-san" data-quick-link>Tính chi tiết theo từng kênh</a>
+    </form>
+  </section>
+
+  <div class="trust">
+    <div class="wrap">
+      <span><strong>Cập nhật lần cuối:</strong> {d}/{m}/{y}</span>
+      <span><strong>Căn cứ:</strong> Nghị định 68/2026, 141/2026, 117/2025, 174/2025</span>
+      <span><strong>Lưu ý:</strong> kết quả chỉ để tham khảo</span>
+    </div>
+  </div>
+
+  <section class="wrap section" id="cong-cu">
+    <h2>Công cụ cho người bán trên sàn</h2>
+    <p class="muted" style="margin:0 0 24px;font-size:16px">Mỗi công cụ trả lời một câu hỏi cụ thể, bằng con số.</p>
+    <div class="grid-tools">
+      <a class="tool-card" href="/cong-cu/viec-can-lam">
+        <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F5C45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4M8 3h8v4H8zM6 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1"></path></svg></div>
+        <h3 style="margin:0">Năm 2026 tôi cần làm gì?</h3>
+        <p>Trả lời 4 câu hỏi, nhận danh sách việc thuế dành riêng cho bạn và lịch hạn nộp thêm vào điện thoại.</p>
+        <span class="go">Xem ngay →</span>
+      </a>
+      <a class="tool-card" href="/cong-cu/so-doanh-thu">
+        <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F5C45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6"></path></svg></div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">Lập sổ doanh thu từ file sàn</h3><span class="badge-new">Mới</span></div>
+        <p>Chọn file báo cáo Shopee, TikTok Shop: tự cộng doanh thu, thuế sàn đã trừ và xuất sổ S1a, S2a ra Excel.</p>
+        <span class="go">Thử ngay →</span>
+      </a>
+      <a class="tool-card" href="/cong-cu/hoan-thue-san">
+        <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F5C45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path></svg></div>
+        <h3 style="margin:0">Sàn đã trừ thuế, có được hoàn không?</h3>
+        <p>Doanh thu dưới 1 tỷ nhưng sàn vẫn trừ 1,5%. Xem bạn có thể đề nghị hoàn bao nhiêu.</p>
+        <span class="go">Tính ngay →</span>
+      </a>
+      <a class="tool-card" href="/cong-cu/thue-ban-nhieu-san">
+        <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F5C45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M3 9h18v11H3zM9 13h6"></path></svg></div>
+        <h3 style="margin:0">Thuế bán nhiều sàn</h3>
+        <p>Shopee, TikTok Shop, Lazada, Facebook, cửa hàng. Cộng doanh thu, xem còn phải tự nộp bao nhiêu.</p>
+        <span class="go">Tính ngay →</span>
+      </a>
+      <a class="tool-card" href="/cong-cu/lai-thuc-moi-don">
+        <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F5C45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2 2.7 5 3.5 5 1.6 5 3.5-2.2 3-5 3-5-1.1-5-3"></path></svg></div>
+        <h3 style="margin:0">Lãi thực mỗi đơn</h3>
+        <p>Phí sàn năm 2026 tăng liên tục. Giá bán trừ phí sàn, quảng cáo, vận chuyển và thuế, còn lãi bao nhiêu?</p>
+        <span class="go">Tính ngay →</span>
+      </a>
+      <a class="tool-card" href="/cong-cu/tinh-gia-ban">
+        <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F5C45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01"></path></svg></div>
+        <h3 style="margin:0">Tính giá bán</h3>
+        <p>Muốn lãi 30.000 đ hoặc 20% mỗi đơn thì phải đặt giá bao nhiêu sau phí sàn và thuế.</p>
+        <span class="go">Tính ngay →</span>
+      </a>
+      <a class="tool-card" href="/cong-cu/theo-doi-nguong-1-ty">
+        <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F5C45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"></path></svg></div>
+        <h3 style="margin:0">Khi nào tôi vượt 1 tỷ?</h3>
+        <p>Nhập doanh thu từng tháng, dự báo tháng vượt ngưỡng và hạn đăng ký hóa đơn điện tử.</p>
+        <span class="go">Tính ngay →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:48px" id="freelancer">
+    <h2>Cho freelancer, người làm nội dung, làm remote</h2>
+    <p class="muted" style="margin:0 0 24px;font-size:16px">Từ 1/7/2026, chưa đăng ký kinh doanh có thể bị tính thuế như tiền lương. Tính xem cách nào có lợi.</p>
+    <div class="grid-tools">
+      <a class="tool-card" href="/cong-cu/freelancer-dang-ky-kinh-doanh">
+        <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F5C45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18M8 3v18"></path></svg></div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">Có nên đăng ký kinh doanh?</h3><span class="badge-new">Mới</span></div>
+        <p>Freelancer, KOC, affiliate: so sánh thuế khi tính như tiền lương và khi tính theo doanh thu, ngưỡng 1 tỷ.</p>
+        <span class="go">Tính ngay →</span>
+      </a>
+      <a class="tool-card" href="/cong-cu/thu-nhap-youtube">
+        <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F5C45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 8.5a3 3 0 0 0-2-2C18.2 6 12 6 12 6s-6.2 0-8 .5a3 3 0 0 0-2 2A31 31 0 0 0 1.5 12a31 31 0 0 0 .5 3.5 3 3 0 0 0 2 2c1.8.5 8 .5 8 .5s6.2 0 8-.5a3 3 0 0 0 2-2 31 31 0 0 0 .5-3.5 31 31 0 0 0-.5-3.5zM10 15l5-3-5-3z"></path></svg></div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">Thu nhập YouTube thực nhận</h3><span class="badge-new">Mới</span></div>
+        <p>Google giữ lại bao nhiêu thuế Mỹ, tiền về Việt Nam còn phải nộp thuế bao nhiêu.</p>
+        <span class="go">Tính ngay →</span>
+      </a>
+      <a class="tool-card" href="/cong-cu/thue-luong-remote">
+        <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F5C45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">Thuế lương remote</h3><span class="badge-new">Mới</span></div>
+        <p>Nhận lương USD từ công ty nước ngoài: thuế TNCN mỗi tháng, mỗi quý và hạn tự khai.</p>
+        <span class="go">Tính ngay →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:48px">
+    <h2>Hướng dẫn mới</h2>
+    <div class="faq" style="margin-top:12px">
+      {posts.map((p) => (
+        <p style="margin:0;padding:14px 0;border-bottom:1px solid var(--line)"><a href={p.url} style="font-weight:600;font-size:17px;text-decoration:none">{p.frontmatter.title}</a></p>
+      ))}
+    </div>
+    <p style="margin-top:16px"><a href="/huong-dan">Xem tất cả hướng dẫn →</a></p>
+  </section>
+
+  <section class="wrap" id="cap-nhat" style="padding-bottom:24px">
+    <h2>Thay đổi người bán online cần biết năm 2026</h2>
+    <div class="faq">
+      <details>
+        <summary>Ngưỡng chịu thuế nâng lên 1 tỷ đồng/năm</summary>
+        <p>Nghị định 141/2026 nâng ngưỡng doanh thu không chịu thuế GTGT, TNCN của hộ, cá nhân kinh doanh từ 500 triệu lên 1 tỷ đồng/năm, áp dụng cho năm 2026.</p>
+      </details>
+      <details>
+        <summary>Sàn khấu trừ và nộp thay thuế trên từng đơn hàng</summary>
+        <p>Sàn có chức năng thanh toán khấu trừ thuế trên mỗi đơn thành công; với hàng hóa là 1% GTGT và 0,5% TNCN. Người bán dưới ngưỡng có thể đề nghị hoàn số đã bị trừ.</p>
+      </details>
+      <details>
+        <summary>Doanh thu trên 1 tỷ phải dùng hóa đơn điện tử</summary>
+        <p>Hộ, cá nhân kinh doanh có doanh thu năm trên 1 tỷ phải dùng hóa đơn điện tử có mã của cơ quan thuế, kể cả khi sàn đã khấu trừ thuế.</p>
+      </details>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { THRESHOLD, parseVnd } from '../lib/tax-rules.js';
+  const input = document.getElementById('tong') as HTMLInputElement;
+  const outEl = document.querySelector('[data-quick-out]') as HTMLElement;
+  document.querySelector('[data-quick]')?.addEventListener('submit', (e) => e.preventDefault());
+  input.addEventListener('input', () => {
+    const n = parseVnd(input.value);
+    input.value = n ? n.toLocaleString('vi-VN') : '';
+    if (!n) {
+      outEl.textContent = 'Gồm tiền bán trên sàn, mạng xã hội và cửa hàng.';
+      outEl.style.color = '';
+    } else if (n <= THRESHOLD) {
+      outEl.textContent = 'Từ 1 tỷ trở xuống: bạn không phải nộp thuế GTGT, TNCN năm 2026. Nếu sàn đã trừ thuế, bạn có thể đề nghị hoàn.';
+      outEl.style.color = 'var(--brand)';
+    } else {
+      outEl.textContent = 'Trên 1 tỷ: bạn có nghĩa vụ thuế và phải dùng hóa đơn điện tử. Tính chi tiết để biết sàn đã trừ đủ chưa.';
+      outEl.style.color = 'var(--warn)';
+    }
+  });
+</script>
