@@ -36,10 +36,16 @@ const [y, m, d] = RULES_VERSION.split('-');
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
     <slot name="head" />
   </head>
   <body>
+    <div class="notice">
+      <div class="wrap">
+        <span><strong>Trang thông tin tham khảo độc lập</strong>, không phải trang của cơ quan thuế.</span>
+        <span>Quy tắc cập nhật ngày {d}/{m}/{y}</span>
+      </div>
+    </div>
     <header class="site-header">
       <div class="wrap">
         <a class="logo" href="/" aria-label="thuebanhang.vn – trang chủ">
@@ -58,14 +64,31 @@ const [y, m, d] = RULES_VERSION.split('-');
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <p>
-          Kết quả trên trang chỉ mang tính tham khảo, không thay thế tư vấn thuế. Quy tắc cập nhật ngày {d}/{m}/{y};
-          mỗi công cụ ghi rõ văn bản áp dụng. Một số liên kết là liên kết giới thiệu.
-        </p>
-        <nav aria-label="Chân trang">
-          <a href="/dieu-khoan">Điều khoản</a>
-          <a href="/quyen-rieng-tu">Quyền riêng tư</a>
-        </nav>
+        <div class="footer-cols">
+          <div>
+            <h3>thuebanhang.vn</h3>
+            <p>
+              Công cụ và hướng dẫn thuế cho người bán hàng online, freelancer, người làm nội dung. Kết quả chỉ mang tính
+              tham khảo, không thay thế tư vấn thuế. Mỗi công cụ ghi rõ văn bản áp dụng. Một số liên kết là liên kết giới thiệu.
+            </p>
+          </div>
+          <div>
+            <h3>Nội dung</h3>
+            <ul>
+              <li><a href="/#cong-cu">Công cụ tính</a></li>
+              <li><a href="/huong-dan">Hướng dẫn</a></li>
+              <li><a href="/#cap-nhat">Cập nhật luật</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Pháp lý</h3>
+            <ul>
+              <li><a href="/dieu-khoan">Điều khoản</a></li>
+              <li><a href="/quyen-rieng-tu">Quyền riêng tư</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">© 2026 thuebanhang.vn · Quy tắc thuế cập nhật ngày {d}/{m}/{y}</div>
       </div>
     </footer>
   </body>

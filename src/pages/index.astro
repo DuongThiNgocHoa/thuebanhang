@@ -11,25 +11,25 @@ const check = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   title="thuebanhang.vn – Bán hàng online nộp thuế bao nhiêu? Công cụ tính thuế 2026"
   description="Công cụ miễn phí cho người bán Shopee, TikTok Shop, Lazada: biết ngay có phải nộp thuế không, sàn đã khấu trừ bao nhiêu và có được hoàn không theo quy định 2026."
 >
-  <section class="wrap" style="padding:56px 24px 40px;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
-    <div style="flex:1 1 460px;min-width:0">
+  <section class="hero"><div class="wrap">
+    <div class="hero-copy">
       <span class="pill">Cập nhật ngưỡng 1 tỷ theo Nghị định 141/2026</span>
       <h1>Bán hàng online,<br />bạn phải nộp thuế bao nhiêu?</h1>
       <p class="lead">
         Công cụ miễn phí cho người bán Shopee, TikTok Shop, Lazada. Nhập doanh thu, biết ngay sàn đã trừ bao nhiêu, còn phải nộp
         hay được hoàn.
       </p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px 20px;font-size:14px;color:var(--ink-2);margin-top:24px">
-        <span style="display:flex;align-items:center;gap:6px"><Fragment set:html={check} />Không cần đăng nhập</span>
-        <span style="display:flex;align-items:center;gap:6px"><Fragment set:html={check} />Số liệu không rời máy bạn</span>
-        <span style="display:flex;align-items:center;gap:6px"><Fragment set:html={check} />Ghi rõ căn cứ pháp lý</span>
+      <div class="checks">
+        <span><Fragment set:html={check} />Không cần đăng nhập</span>
+        <span><Fragment set:html={check} />Số liệu không rời máy bạn</span>
+        <span><Fragment set:html={check} />Ghi rõ căn cứ pháp lý</span>
       </div>
     </div>
 
-    <form class="card" style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px" data-quick novalidate>
+    <form class="quick" data-quick novalidate>
       <div>
         <div class="eyebrow">Kiểm tra nhanh</div>
-        <h2 style="font-size:22px;margin:6px 0 0">Tôi có phải nộp thuế không?</h2>
+        <h2>Tôi có phải nộp thuế không?</h2>
       </div>
       <label for="tong" style="font-size:14px;font-weight:600">Tổng doanh thu năm 2026, mọi kênh cộng lại</label>
       <div class="money" style="min-height:52px">
@@ -39,19 +39,18 @@ const check = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       <p class="muted" style="margin:0" data-quick-out aria-live="polite">Gồm tiền bán trên sàn, mạng xã hội và cửa hàng.</p>
       <a class="btn btn-primary" href="/cong-cu/hoan-thue-san" data-quick-link>Tính chi tiết theo từng kênh</a>
     </form>
-  </section>
+  </div></section>
 
   <div class="trust">
     <div class="wrap">
-      <span><strong>Cập nhật lần cuối:</strong> {d}/{m}/{y}</span>
-      <span><strong>Căn cứ:</strong> Nghị định 68/2026, 141/2026, 117/2025, 174/2025</span>
-      <span><strong>Lưu ý:</strong> kết quả chỉ để tham khảo</span>
+      <span><strong>Cập nhật lần cuối</strong> {d}/{m}/{y}</span>
+      <span><strong>Căn cứ pháp lý</strong> Nghị định 68/2026, 141/2026, 117/2025, 174/2025</span>
+      <span><strong>Lưu ý</strong> kết quả chỉ để tham khảo</span>
     </div>
   </div>
 
   <section class="wrap section" id="cong-cu">
-    <h2>Công cụ cho người bán trên sàn</h2>
-    <p class="muted" style="margin:0 0 24px;font-size:16px">Mỗi công cụ trả lời một câu hỏi cụ thể, bằng con số.</p>
+    <div class="section-head"><h2>Công cụ cho người bán trên sàn</h2><p>Mỗi công cụ trả lời một câu hỏi cụ thể, bằng con số.</p></div>
     <div class="grid-tools">
       <a class="tool-card" href="/cong-cu/viec-can-lam">
         <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F5C45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4M8 3h8v4H8zM6 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-1"></path></svg></div>
@@ -99,8 +98,7 @@ const check = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   </section>
 
   <section class="wrap" style="padding-bottom:48px" id="freelancer">
-    <h2>Cho freelancer, người làm nội dung, làm remote</h2>
-    <p class="muted" style="margin:0 0 24px;font-size:16px">Từ 1/7/2026, chưa đăng ký kinh doanh có thể bị tính thuế như tiền lương. Tính xem cách nào có lợi.</p>
+    <div class="section-head"><h2>Cho freelancer, người làm nội dung, làm remote</h2><p>Từ 1/7/2026, chưa đăng ký kinh doanh có thể bị tính thuế như tiền lương. Tính xem cách nào có lợi.</p></div>
     <div class="grid-tools">
       <a class="tool-card" href="/cong-cu/freelancer-dang-ky-kinh-doanh">
         <div class="icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F5C45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18M8 3v18"></path></svg></div>
@@ -124,17 +122,17 @@ const check = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   </section>
 
   <section class="wrap" style="padding-bottom:48px">
-    <h2>Hướng dẫn mới</h2>
-    <div class="faq" style="margin-top:12px">
+    <div class="section-head"><h2>Hướng dẫn mới</h2><p>Bài viết có ví dụ bằng số và dẫn nguồn văn bản pháp luật.</p></div>
+    <ul class="post-list">
       {posts.map((p) => (
-        <p style="margin:0;padding:14px 0;border-bottom:1px solid var(--line)"><a href={p.url} style="font-weight:600;font-size:17px;text-decoration:none">{p.frontmatter.title}</a></p>
+        <li><time datetime={String(p.frontmatter.updated)}>{String(p.frontmatter.updated).split("-").reverse().join("/")}</time><a href={p.url}>{p.frontmatter.title}</a></li>
       ))}
-    </div>
+    </ul>
     <p style="margin-top:16px"><a href="/huong-dan">Xem tất cả hướng dẫn →</a></p>
   </section>
 
   <section class="wrap" id="cap-nhat" style="padding-bottom:24px">
-    <h2>Thay đổi người bán online cần biết năm 2026</h2>
+    <div class="section-head"><h2>Thay đổi người bán online cần biết năm 2026</h2></div>
     <div class="faq">
       <details>
         <summary>Ngưỡng chịu thuế nâng lên 1 tỷ đồng/năm</summary>
