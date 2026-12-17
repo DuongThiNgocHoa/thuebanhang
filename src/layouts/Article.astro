@@ -11,10 +11,35 @@ const tools = {
   freelancer: { href: '/cong-cu/freelancer-dang-ky-kinh-doanh', nhan: 'Có nên đăng ký kinh doanh?' },
   youtube: { href: '/cong-cu/thu-nhap-youtube', nhan: 'Tính thu nhập YouTube thực nhận' },
   remote: { href: '/cong-cu/thue-luong-remote', nhan: 'Tính thuế lương remote' },
+  viec: { href: '/cong-cu/viec-can-lam', nhan: 'Năm 2026 tôi cần làm gì?' },
 };
 const cta = tools[tool] ?? tools.hoan;
+const url = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  dateModified: String(updated),
+  inLanguage: 'vi-VN',
+  mainEntityOfPage: url,
+  image: new URL('/og-image.png', Astro.site).toString(),
+  publisher: { '@type': 'Organization', name: 'thuebanhang.vn', url: 'https://thuebanhang.vn' },
+  citation: sources.map((s) => s.url),
+};
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://thuebanhang.vn/' },
+    { '@type': 'ListItem', position: 2, name: 'Hướng dẫn', item: 'https://thuebanhang.vn/huong-dan' },
+    { '@type': 'ListItem', position: 3, name: title, item: url },
+  ],
+};
 ---
-<Base title={`${title} | thuebanhang.vn`} description={description} active="huong-dan">
+<Base title={`${title} | thuebanhang.vn`} description={description} active="huong-dan" ogType="article">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
   <article class="wrap" style="padding-bottom:24px">
     <div class="breadcrumb"><a href="/">Trang chủ</a> / <a href="/huong-dan">Hướng dẫn</a></div>
     <div class="prose">

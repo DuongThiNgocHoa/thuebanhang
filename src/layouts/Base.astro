@@ -6,9 +6,10 @@ interface Props {
   title: string;
   description: string;
   active?: 'cong-cu' | 'huong-dan' | null;
+  ogType?: 'website' | 'article';
 }
-const { title, description, active = null } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { title, description, active = null, ogType = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site);
 const [y, m, d] = RULES_VERSION.split('-');
 ---
 <!doctype html>
@@ -21,7 +22,7 @@ const [y, m, d] = RULES_VERSION.split('-');
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="vi_VN" />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="thuebanhang.vn" />
